@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "scenario": "publisher",
+  "channels": 303,
+  "native_rows_reconciled": 7509249,
+  "shared_channels": 150,
+  "identical_can_value_bits": 2850045,
+  "method_identity": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1",
+  "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports"
+}

@@ -1,62 +1,128 @@
 # Motion Margin
 
-A local state-estimation notebook for noisy one-dimensional motion. Compare causal Kalman filtering with retrospective Rauch–Tung–Striebel smoothing, inspect innovations and gains, and edit missing or outlying measurements.
+An offline vehicle-data quality workbench comparing two genuine publisher exports of the same recorded drive. Inspect signal values, collapsed clocks, exact IEEE representations, metadata contradictions and source-bound review decisions.
 
-![Trajectory notebook](docs/workbench.png)
+**Real source:** [Vehicle CAN bus data](https://zenodo.org/records/2658168) and its [with-GPS release](https://zenodo.org/records/2661316), by Christian Kaiser, Alexander Stocker and Andreas Festl, CC BY 4.0. Both complete trip files are retained without altering their HDF bytes. The optional fault exercise is clearly authored on a derived tape.
 
-The full-width trajectory chart keeps observation details in a strip below the plot. Filtered and smoothed markers follow the inspection cursor without redrawing the trajectories; model changes reveal the new curves. Reduced-motion preferences disable these transitions.
+## What it does
 
-## Run
+- Runs an actual C++17 scanner over **7,509,249 rows in 303 two-column signals**, through a bounded little-endian tape carrying exact float bits.
+- Compares all 150 shared value channels; the **115 CAN channels contain 2,850,045 identical values** across the two frozen releases.
+- Links signal and source-clock plots to inclusive quality intervals, exact samples, bit fields, float spacing and original metadata.
+- Detects repeated/regressed clocks, qualified elapsed-clock gaps, nonfinite values and authored derived-row ordering faults. Unchanged values are observations, not automatic physical sensor failures.
+- Publishes complete studies atomically in SQLite, fences stale worker attempts, and supports append-only reviews with expected revisions and idempotency keys.
+- Exposes read-only SQL views for signal quality and release comparison. [Example queries](docs/QUERIES.sql) reconcile the complete published report.
+- Independently verifies every native statistic and interval from raw HDF with NumPy, without importing application code.
 
-Python 3.10+ serves the static app. Node 22+ runs checks. No packages, build step, accounts, or external services.
+The original clock's five distinct float32 values do **not** establish packet loss. The metadata's column-order description contradicts the arrays, so the adopted value/time profile is explicit and reviewable. GPS unit tokens remain unconverted. No DBC decoding, live vehicle writes, ECU diagnosis, absolute timezone inference or production certification is claimed.
+
+## App in practice
+
+These are actual browser captures of the working local app, using licensed recorded telemetry and explicitly labeled authored faults. [Capture manifest](docs/screenshots/manifest.json) records dimensions, exact hashes and UI source identities. [Browser session](evidence/browser-session.json), [native download](evidence/browser-study.json), [independent HDF oracle](evidence/browser-oracle.json) and [read-only SQLite reconciliation](evidence/browser-sqlite-check.json) bind the screenshots to real execution.
+
+![Recorded signal comparison and exact IEEE sample inspection](docs/screenshots/signal.jpg)
+
+![Original quantized clock versus revised elapsed clock](docs/screenshots/clocks.jpg)
+
+<details>
+<summary>All workflow screenshots: source, faults, reviews, mobile and legacy</summary>
+
+**Create an actual source-bound analysis.**
+
+![Create an actual source-bound analysis](docs/screenshots/new-study.jpg)
+
+**Inspect original repeated-clock intervals.**
+
+![Inspect original repeated-clock intervals](docs/screenshots/repeated-clock.jpg)
+
+**Save a report-bound review.**
+
+![Save a report-bound review](docs/screenshots/review.jpg)
+
+**Reject a genuine stale review while preserving its note.**
+
+![Reject a genuine stale review while preserving its note](docs/screenshots/review-conflict.jpg)
+
+**Inspect durable worker and publication history.**
+
+![Inspect durable worker and publication history](docs/screenshots/execution.jpg)
+
+**Inspect separately labeled authored fault findings.**
+
+![Inspect separately labeled authored fault findings](docs/screenshots/authored-findings.jpg)
+
+**Compare an authored NaN and its exact numeric bits.**
+
+![Compare an authored NaN and its exact numeric bits](docs/screenshots/nonfinite.jpg)
+
+**Inspect publisher attribution and the column interpretation.**
+
+![Inspect publisher attribution and the column interpretation](docs/screenshots/source.jpg)
+
+**Inspect the added GPS field without inventing units.**
+
+![Inspect the added GPS field without inventing units](docs/screenshots/gps-field.jpg)
+
+**Use the responsive mobile workbench.**
+
+![Use the responsive mobile workbench](docs/screenshots/mobile.jpg)
+
+**Use the preserved dark Kalman and RTS app.**
+
+![Use the preserved dark Kalman and RTS app](docs/screenshots/legacy.jpg)
+
+The conflict screenshot preserves the actual rejected-save state immediately before the X-axis endpoint-label fix. That display-only change did not alter the analysis method or exported report. Other plot captures were refreshed. The legacy screenshot uses its separate authored example, not the recorded vehicle data.
+
+</details>
+
+## Run locally
+
+Python 3.13 and a C++17 compiler are required. Node 24 is used only for the preserved legacy numerical tests. No account, cloud service or database server is needed.
 
 ```sh
-python run.py --port 8000
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/build_native.py --compiler g++
+python run.py --workspace .runtime/demo --analyze publisher
+python run.py --workspace .runtime/demo --analyze authored-faults
+python run.py --workspace .runtime/demo --port 8915
 ```
 
-Open http://127.0.0.1:8000. The deterministic example has 100 observations, four missing readings, and two deliberately contaminated readings. With the default gate, 94 readings are accepted and two rejected. Filtered position RMSE is about 1.464; smoothed RMSE is about 0.798. Disabling the gate changes these to approximately 2.691 and 1.262. These are example results, not general performance guarantees.
+On Windows, use the checksum-pinned portable compiler instead of the `g++` build line:
 
-## Model
-
-State is `[position, velocity]`. For a time gap Δt:
-
-```text
-F = [[1, Δt], [0, 1]]
-Q = q [[Δt³/3, Δt²/2], [Δt²/2, Δt]]
-H = [1, 0]
+```powershell
+python scripts/fetch_windows_toolchain.py
+python scripts/build_native.py --compiler .runtime/toolchain/llvm-mingw-20261117-ucrt-x86_64/bin/clang++.exe
 ```
 
-The model uses continuous white acceleration with intensity q and independent position measurement variance R. The diagonal initial covariance and mean apply at the first observation time. Accepted observations use a Joseph-form covariance update. Missing observations propagate the prior without correction. A positive NIS gate rejects a reading when squared innovation divided by innovation variance exceeds the threshold; zero disables rejection.
+Open `http://127.0.0.1:8915`. Start with **CAN/VehicleSpeed → Source clocks → Quality findings**. Click an interval, inspect its exact raw value, and save a review. Select the authored study and the with-GPS release to examine injected row ordering and reset cases. Export downloads the immutable report, review receipts and worker events.
 
-The RTS backward pass uses the forward filter's accepted measurement set. It is an offline estimator using future data, not a causal forecasting improvement. Covariances are symmetrized and checked for finite, positive-definite values; the app reports a numerical error instead of silently adding covariance jitter.
-
-## Workbench
-
-- Position and velocity charts show filtered/smoothed means, optional supplied truth, and selectable marginal uncertainty bands.
-- Keyboard arrows, Home/End, timeline scrubbing, and chart clicks inspect individual observations, innovations, normalized innovation squared, and both Kalman gains.
-- Edit one reading, mark it missing, or modify the full observation JSON. Twenty study edits can be undone.
-- Tune process intensity, measurement variance, gating, and prior mean/variance. Unapplied drafts disable result exports.
-- Import/export portable studies, export complete numerical evidence, and save standalone SVG charts.
-- Truth is optional. RMSE and empirical band coverage are unavailable without supplied reference states. Mean pre-gate NIS includes rejected observations and excludes missing ones.
-
-![Velocity estimates and causal uncertainty](docs/velocity.png)
-
-## Interpretation and limits
-
-Bands are marginal means ±1.96 model standard deviations. They rely on the linear Gaussian model. Data-dependent gating changes the selected observation set; the reported covariance does not condition on the selection event, so 95% coverage is not guaranteed after rejection. Supplied truth is used only for evaluation and drawing, never to fit the filter.
-
-Studies accept 2–500 observations. Times are 0–1,000,000 with successive gaps of 0.1–10. Position measurements/prior position are bounded to ±100,000, prior velocity to ±10,000, q to 0.001–100, R/prior variances to 0.001–10,000, and NIS gate to 0–1,000. JSON files are limited to 200 KB. This is a bounded one-dimensional model, with no live sensors, nonlinear dynamics, automatic parameter fitting, or hardware control.
+The original Kalman filter/RTS smoothing app, engine and tests are preserved under [legacy/](legacy/README.md) and served at `/legacy/`. Its presentation now uses the required dark theme and bundled fonts; its numerical engine is unchanged. Historical legacy screenshots remain labeled as historical evidence in that directory.
 
 ## Verification
 
 ```sh
+python -m unittest discover -s tests -v
 npm test
 npm run check
-python -m unittest discover -s tests -v
+python scripts/qualify.py --output .runtime/my-qualification
+python scripts/verify_study.py .runtime/my-qualification/recovered.json.gz
 ```
 
-Six Node tests independently assemble and invert full-trajectory Gaussian precision matrices for 40 irregular studies, comparing all smoothed states/covariances and every filtered prefix. Additional cases cover skipped measurements, gating equivalence to removing rejected readings, all-missing data, covariance positivity at extreme settings, and validation. A Python HTTP test checks asset isolation, HEAD, and Host validation. CI runs Node 22/24 on Ubuntu and Node 24 on Windows.
+Run the original HTTP test from `legacy/` with `python -m unittest discover -s tests -v`.
 
-Browser checks covered gating changes, missing-data edits, undo, keyboard inspection, no-truth studies, invalid timestamps, study import, and evidence/SVG exports. A separate Python 200-dimensional Gaussian solve verified every smoothed state and covariance block in the downloaded 100-observation example; the maximum mean difference was about 7.5e-12. Exported RMSE values were independently recomputed.
+Retained local evidence covers **31 new Python tests**, **6 unchanged legacy Node tests**, **1 legacy HTTP test**, complete independent source reconciliation, two normal owned-worker runs, a real kill-before-publication/restart, and owner-pipe EOF recovery. [Qualification evidence](evidence/qualification/qualification.json), [publisher oracle](evidence/qualification/publisher-oracle.json), [authored-fault oracle](evidence/qualification/authored-faults-oracle.json) and [recovery oracle](evidence/qualification/recovery-oracle.json) give the actual execution scope. Hosted Windows/Linux and browser-recording workflows are defined; hosted success is recorded only after execution.
 
-Fixtures: [example study](docs/example.json), [exported chart](docs/example-chart.svg). Background: [Stanford EE363 lecture materials](https://ee363.stanford.edu/archive/lectures.html) and [Smoothing Problems in a Bayesian Framework and Their Linear Gaussian Solutions](https://doi.org/10.1175/MWR-D-10-05025.1).
+## Engineering context
+
+This rebuild is grounded in Geotab's official **Vehicle Systems Engineering** posting in Waterloo, Ontario, verified on November 29, 2026. It asks for 1–3 years of relevant experience and names vehicle data quality, analytical tools and embedded engineering skills. It is an in-office role reference, not an affiliation or claim of employer work. [Exact job source and mapping](docs/job-source.json).
+
+- [Source provenance, license and interpretation](docs/PROVENANCE.md)
+- [Architecture, lifecycle and limits](docs/ARCHITECTURE.md)
+- [Runbook and recovery](docs/RUNBOOK.md)
+- [Validation scope](docs/VALIDATION.md)
+- [Conversational interview guide](docs/INTERVIEW.md)
+
+Code is MIT licensed. Data use CC BY 4.0; locally bundled Chakra Petch and Overpass Mono use the SIL Open Font License. Their original notices and source hashes are retained.

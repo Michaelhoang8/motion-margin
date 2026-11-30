@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "acquired_at": "2026-11-29T23:46:28.880608+00:00",
+  "dataset": "Vehicle CAN bus data, original and with-GPS publisher releases",
+  "creators": [
+    "Christian Kaiser",
+    "Alexander Stocker",
+    "Andreas Festl"
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+  "license_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+  "selection": "20181114_Driver2_Trip1.hdf from both publisher records; complete original bytes gzip-wrapped without modifying HDF content",
+  "attribution": "Vehicle CAN bus data by Christian Kaiser, Alexander Stocker and Andreas Festl, Zenodo records 2658168 and 2661316, CC BY 4.0. Analysis, interpretation profiles and authored fault fixtures are project additions.",
+  "files": [
+    {
+      "release": "original",
+      "record_id": 2658168,
+      "doi": "10.5281/zenodo.2658168",
+      "file": "original.hdf.gz",
+      "original_name": "20181114_Driver2_Trip1.hdf",
+      "original_bytes": 28361308,
+      "original_sha256": "1a6e8b730d63471a18aa152faf78ef60e5fc952cff23d902daa15172f4e53d53",
+      "publisher_checksum": "md5:21191ba3b1fc614b8c78f5a4d5c29cf0",
+      "compressed_bytes": 3197199,
+      "sha256": "9637a4d1bbc3b3600f30c02ea5cc8039040ba352fab410c3245554a48ed30abe",
+      "url": "https://zenodo.org/api/records/2658168/files/20181114_Driver2_Trip1.hdf/content",
+      "metadata_file": "original-record.json",
+      "metadata_sha256": "6930ebd56b61102d53f5b874eb31478994255ef334a1c661ae4250a130c3d97c",
+      "metadata_url": "https://zenodo.org/api/records/2658168"
+    },
+    {
+      "release": "revised",
+      "record_id": 2661316,
+      "doi": "10.5281/zenodo.2661316",
+      "file": "revised.hdf.gz",
+      "original_name": "20181114_Driver2_Trip1.hdf",
+      "original_bytes": 29356364,
+      "original_sha256": "14552579e789c22452a8cc33ae38e75c20d59d6ec72ba9811463e0c9eb113b25",
+      "publisher_checksum": "md5:5e7f60f7a382ccb938c4c88dbeda05d3",
+      "compressed_bytes": 10518464,
+      "sha256": "18fdb15d1621d770353f6c4e561267daa48a8e36ecffaa43079a6553d3cedcf2",
+      "url": "https://zenodo.org/api/records/2661316/files/20181114_Driver2_Trip1.hdf/content",
+      "metadata_file": "revised-record.json",
+      "metadata_sha256": "3010a3709dff7a8e7464007a255b92237edd7df63f8fc3a77daac83dd96221b1",
+      "metadata_url": "https://zenodo.org/api/records/2661316"
+    }
+  ],
+  "limits": [
+    "Recorded, publisher-decoded 20 Hz telemetry, not raw CAN frames. No DBC decoding, network transport timing, live vehicle interaction or ECU diagnosis is claimed.",
+    "The original/revised data columns are inspected explicitly; dataset descriptions of column order conflict with actual values. Raw metadata is retained.",
+    "GPS unit tokens are preserved; no latitude/longitude conversion or map is inferred from undocumented units.",
+    "Sample-index/20 plotting is a nominal derived time axis, not recovered original timestamps."
+  ]
+}

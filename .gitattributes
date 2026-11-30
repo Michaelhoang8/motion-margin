@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gz binary
+*.ttf binary
+sources/vehicle/*-record.json -text -whitespace
+sources/vehicle/CC-BY-4.0.txt -text -whitespace
+web/fonts/*OFL.txt -text -whitespace

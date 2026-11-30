@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Motion Margin · export diagnostics</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a href="/" class="wordmark"
+        ><span class="mark" aria-hidden="true">M<span>/</span>M</span> MOTION
+        MARGIN</a
+      >
+      <span class="context">RECORDED VEHICLE TELEMETRY</span>
+      <button id="source-button" class="quiet">
+        Source &amp; interpretation
+      </button>
+    </header>
+    <div class="workspace">
+      <aside class="rail" aria-label="Studies">
+        <div class="rail-heading">
+          <h2>Studies</h2>
+          <button id="new-button">New study</button>
+        </div>
+        <div id="study-list"></div>
+        <div class="rail-foot">
+          <span class="status-dot"></span> Local analysis<br /><span
+            >Two publisher exports · one drive</span
+          >
+        </div>
+      </aside>
+      <main>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <div class="study-heading">
+          <div>
+            <p class="eyebrow">2018.11.14 / DRIVER 2 / TRIP 1</p>
+            <h1 id="study-title">Publisher export comparison</h1>
+          </div>
+          <div class="heading-actions">
+            <span id="study-state" class="status">No study selected</span
+            ><button id="cancel-button" hidden>Cancel analysis</button
+            ><a id="export-button" hidden>Export study</a>
+          </div>
+        </div>
+        <section id="empty" hidden>
+          <p>
+            Create an analysis of the frozen original and with-GPS releases.
+          </p>
+          <p>
+            The authored-fault exercise operates on a derived tape. Publisher
+            files remain unchanged.
+          </p>
+        </section>
+        <div id="analysis" hidden>
+          <div class="signal-toolbar">
+            <label>Signal<select id="signal"></select></label>
+            <div class="mode-switch" aria-label="Timeline view">
+              <button id="signal-view" aria-pressed="true">Signal values</button
+              ><button id="clock-view" aria-pressed="false">
+                Source clocks
+              </button>
+            </div>
+            <button id="fit-button" class="quiet">Full drive</button>
+          </div>
+          <section
+            class="instrument"
+            aria-label="Linked signal and clock inspection"
+          >
+            <div class="instrument-readout">
+              <p id="signal-group" class="eyebrow">CAN</p>
+              <h2 id="signal-name">VehicleSpeed</h2>
+              <div class="reading">
+                <span id="reading-value">—</span><span id="reading-unit"></span>
+              </div>
+              <div id="value-match" class="comparison-note"></div>
+              <div class="legend">
+                <span class="original">Original</span
+                ><span class="revised">With GPS</span>
+              </div>
+              <p class="axis-note">
+                Plot axis: sample position ÷ 20.<br />Nominal seconds, not
+                recovered clock precision.
+              </p>
+            </div>
+            <div class="trace-shell">
+              <svg
+                id="trace"
+                viewBox="0 0 1000 340"
+                role="img"
+                aria-label="Signal values across nominal elapsed time"
+              ></svg>
+              <div id="trace-description" class="trace-description"></div>
+            </div>
+          </section>
+          <div class="cursor-controls">
+            <label
+              >Sample position<input
+                id="cursor"
+                type="range"
+                min="0"
+                max="24782"
+                value="8000" /></label
+            ><label
+              >Row<input
+                id="row"
+                type="number"
+                min="0"
+                max="24782"
+                value="8000" /></label
+            ><button id="zoom-button">Inspect ± 5 seconds</button
+            ><span id="range-label" class="mono"></span>
+          </div>
+          <nav class="view-tabs" aria-label="Inspection panels">
+            <button data-panel="sample" aria-pressed="true">Raw sample</button
+            ><button data-panel="findings" aria-pressed="false">
+              Quality findings</button
+            ><button data-panel="review" aria-pressed="false">
+              Review record</button
+            ><button data-panel="history" aria-pressed="false">
+              Execution history
+            </button>
+          </nav>
+          <section id="panel-sample" class="panel">
+            <div class="panel-heading">
+              <h2>Numeric representation</h2>
+              <span id="sample-position" class="mono"></span>
+            </div>
+            <div id="raw-sample" class="sample-pair"></div>
+            <details class="metadata">
+              <summary>
+                Publisher field metadata &amp; adopted interpretation
+              </summary>
+              <div id="field-metadata"></div>
+            </details>
+          </section>
+          <section id="panel-findings" class="panel" hidden>
+            <div class="panel-heading">
+              <h2>Quality findings</h2>
+              <label
+                >Release<select id="finding-release">
+                  <option value="original">Original</option>
+                  <option value="revised">With GPS</option>
+                </select></label
+              >
+            </div>
+            <div id="findings"></div>
+          </section>
+          <section id="panel-review" class="panel" hidden>
+            <div class="panel-heading">
+              <h2>Append a review</h2>
+              <span
+                >Reviews annotate evidence; they never alter source
+                values.</span
+              >
+            </div>
+            <form id="review-form">
+              <div class="review-fields">
+                <label
+                  >Release<select id="review-release">
+                    <option value="original">Original</option>
+                    <option value="revised">With GPS</option>
+                  </select></label
+                ><label
+                  >Disposition<select id="review-status">
+                    <option value="investigate">Investigate</option>
+                    <option value="explained">Explained by export</option>
+                    <option value="excluded">
+                      Exclude from downstream use
+                    </option>
+                  </select></label
+                >
+              </div>
+              <label
+                >Reason<textarea
+                  id="review-note"
+                  required
+                  maxlength="1000"
+                  rows="3"
+                  placeholder="Record the evidence and the downstream decision."
+                ></textarea>
+              </label>
+              <div class="form-actions">
+                <span id="review-version" class="mono"></span
+                ><button type="submit">Save review</button>
+              </div>
+            </form>
+            <div id="review-history"></div>
+          </section>
+          <section id="panel-history" class="panel" hidden>
+            <div class="panel-heading">
+              <h2>Worker &amp; publication history</h2>
+              <span id="method-label" class="mono"></span>
+            </div>
+            <div id="execution-history"></div>
+          </section>
+        </div>
+        <footer>
+          Vehicle CAN bus data · Kaiser, Stocker &amp; Festl · CC BY 4.0
+          <span
+            ><a href="/legacy/">Legacy Kalman / RTS study</a> · No live vehicle
+            connection</span
+          >
+        </footer>
+      </main>
+    </div>
+    <dialog id="new-dialog" aria-labelledby="new-heading">
+      <form id="new-form">
+        <div class="dialog-heading">
+          <h2 id="new-heading">New analysis</h2>
+          <button type="button" data-close="new-dialog">Close</button>
+        </div>
+        <label
+          >Study name<input
+            id="new-title"
+            required
+            maxlength="100"
+            value="Publisher export comparison" /></label
+        ><label
+          >Input treatment<select id="new-scenario">
+            <option value="publisher">Unmodified publisher exports</option>
+            <option value="authored-faults">Authored fault exercise</option>
+          </select></label
+        >
+        <p>
+          Both releases are scanned. The exercise adds a dropped row, duplicate,
+          reordering, clock reset and nonfinite value to the revised
+          VehicleSpeed tape only.
+        </p>
+        <p>303 two-column signals · 7,509,249 rows · local C++ worker</p>
+        <button type="submit">Run analysis</button>
+        <p id="new-error" role="alert"></p>
+      </form>
+    </dialog>
+    <dialog id="source-dialog" aria-labelledby="source-heading">
+      <div class="dialog-heading">
+        <h2 id="source-heading">Source &amp; interpretation</h2>
+        <button data-close="source-dialog">Close</button>
+      </div>
+      <div id="source-content"></div>
+    </dialog>
+  </body>
+</html>

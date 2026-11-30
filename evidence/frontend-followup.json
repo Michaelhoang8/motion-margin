@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "at": "2026-11-30T00:23:28.088333+00:00",
+  "path": "web/app.js",
+  "before_sha256": "511f97a17ef4c54eb016b5124b4af484fe2146b91446f290b496593b41e74296",
+  "after_sha256": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+  "change": "First X-axis tick now uses start anchor; final tick uses end anchor; interior ticks stay centered. No plot coordinates, source interpretation, native code, SQLite state or analysis identity changed.",
+  "command": [
+    "node",
+    "--check",
+    "web/app.js"
+  ],
+  "syntax_exit_code": 0,
+  "scope": "Targeted syntax check following a display-only tick anchoring fix. Root CUA recapture and hosted geometry checks are separately attributed; full native suite was not rerun for this display-only change.",
+  "method_identity_unchanged": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1"
+}

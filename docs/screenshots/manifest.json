@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "capture": "Actual local CUA browser screenshots captured by root reviewer; no rendered mockups or reconstructed states",
+  "browser_session": "../../evidence/browser-session.json",
+  "method_identity": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1",
+  "visual_review": "Root inspected all captures; implementation owner independently inspected source, clocks, signal, nonfinite, mobile and legacy images. No severe layout issue found.",
+  "captures": [
+    {
+      "file": "docs/screenshots/new-study.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 39992,
+      "sha256": "600d4b142ac0944c74117d0f010493383e8485bf927699806aace82fc497f134",
+      "saved_at_filesystem_utc": "2026-11-30T00:17:22.003260+00:00",
+      "description": "Actual New analysis dialog for the browser-created publisher review; unmodified source treatment is explicit.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/signal.jpg",
+      "width": 1265,
+      "height": 1503,
+      "bytes": 159686,
+      "sha256": "7203800c849df7c98740e35087d23887ea490b014f45b90392df946dc081db3f",
+      "saved_at_filesystem_utc": "2026-11-30T00:24:03.635743+00:00",
+      "description": "Browser-created publisher study, CAN/VehicleSpeed at row 8,000: source values overlap and exact IEEE words match while raw clocks differ.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/clocks.jpg",
+      "width": 1265,
+      "height": 1316,
+      "bytes": 126711,
+      "sha256": "abfad28603a77135908ce3db41450ad558f52391e9f7f971e81e5834b2989945",
+      "saved_at_filesystem_utc": "2026-11-30T00:24:14.158986+00:00",
+      "description": "Separate raw-clock scales show the original five-step quantization and revised elapsed clock; endpoint tick labels are fully visible after the anchoring fix.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/repeated-clock.jpg",
+      "width": 1265,
+      "height": 1316,
+      "bytes": 125685,
+      "sha256": "b60e1e5022b020e472713c45a9b75c354f889222d51e0079becee02458a098ff",
+      "saved_at_filesystem_utc": "2026-11-30T00:24:14.515868+00:00",
+      "description": "Actual original-release repeated-clock intervals linked to the selected timeline range; counts describe export clocks, not lost packets.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/review.jpg",
+      "width": 1265,
+      "height": 1542,
+      "bytes": 140098,
+      "sha256": "2ac8cdca0e7feb89758013f04af841d69b531fffa178530218a74bfdda597627",
+      "saved_at_filesystem_utc": "2026-11-30T00:24:15.162113+00:00",
+      "description": "Saved explained review for original CAN/VehicleSpeed, bound to immutable report revision 1.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/review-conflict.jpg",
+      "width": 1265,
+      "height": 1434,
+      "bytes": 133897,
+      "sha256": "7a5d93474de774769da1a3520444030f04eb07d7f1e7100d5d9e76f0edd19966",
+      "saved_at_filesystem_utc": "2026-11-30T00:18:41.946485+00:00",
+      "description": "Actual second-tab stale revision 0 save was rejected and the typed note remained. Captured immediately before the display-only X-tick anchoring change; analytical method and report remain current.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "511f97a17ef4c54eb016b5124b4af484fe2146b91446f290b496593b41e74296",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/execution.jpg",
+      "width": 1265,
+      "height": 1282,
+      "bytes": 119374,
+      "sha256": "c481e39c74f33a6a86d920c0c8a970bfe6495a58786c2382fd71b5ef48a31061",
+      "saved_at_filesystem_utc": "2026-11-30T00:24:16.503054+00:00",
+      "description": "Browser-created study durable queued/running/completed events and owned worker attempt 1.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/authored-findings.jpg",
+      "width": 1265,
+      "height": 1920,
+      "bytes": 179726,
+      "sha256": "d917127951f8fd52b32900ee62abd0528e60d2f1e509b769bdb774a43c8592a9",
+      "saved_at_filesystem_utc": "2026-11-30T00:24:25.319408+00:00",
+      "description": "Separately labeled derived fault tape: revised VehicleSpeed clock and source-ordinal findings. These are authored fixtures, not observed vehicle failures.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/nonfinite.jpg",
+      "width": 1265,
+      "height": 1605,
+      "bytes": 153049,
+      "sha256": "1a7f38ae7822bdb426fdd3c58ed34db7d75917a5afaa31e64280c0e401b72f63",
+      "saved_at_filesystem_utc": "2026-11-30T00:24:30.278045+00:00",
+      "description": "Authored source ordinal 5,000 NaN inspected against the original finite value; raw float32 NaN word 0x7fc00000 remains visible.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/source.jpg",
+      "width": 1280,
+      "height": 720,
+      "bytes": 73856,
+      "sha256": "ba4ab13baefec4c2bcb1c218f89d9918161adcadef5986d94f7838e9bee823f5",
+      "saved_at_filesystem_utc": "2026-11-30T00:24:36.073915+00:00",
+      "description": "Source dialog shows publisher attribution, exact original HDF hashes and the explicit metadata column-order contradiction; dialog content continues with its own scrollbar.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/gps-field.jpg",
+      "width": 1265,
+      "height": 1503,
+      "bytes": 131005,
+      "sha256": "6e2b7224449307a76b9c2dfc3f18a66ec93166dcc9b1fd09fd8de642f07e1e64",
+      "saved_at_filesystem_utc": "2026-11-30T00:24:46.064869+00:00",
+      "description": "With-GPS Math field shown with its original apostrophe unit and no invented degree conversion or map; no original counterpart is claimed.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/mobile.jpg",
+      "width": 375,
+      "height": 812,
+      "bytes": 32222,
+      "sha256": "08011a3f4c892e46b9900c9eeb2587b6af204238cbae4eb4b455fc97ab617d48",
+      "saved_at_filesystem_utc": "2026-11-30T00:25:06.296474+00:00",
+      "description": "Actual 390 \u00d7 844 mobile viewport, document client/scroll width 375; study rail scrolls locally and the page continues vertically.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    },
+    {
+      "file": "docs/screenshots/legacy.jpg",
+      "width": 1265,
+      "height": 1838,
+      "bytes": 129803,
+      "sha256": "947e4cdc3bfdc9023610a71668f40364804fca3a7e3f56d7bec481b886024f0f",
+      "saved_at_filesystem_utc": "2026-11-30T00:24:56.051885+00:00",
+      "description": "Preserved Kalman/RTS authored-example workflow in its new dark presentation; this is separate from the recorded HDF analysis.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
+        "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9",
+        "legacy/index.html": "c4411e89f079aa6dcd21a503c1fc5043e260ae17d20dd494f49505c34bf33316",
+        "legacy/style.css": "54ca28f5b735db05abbaef997032fe9db739ad70faa9d383ab5f8044b2aaadad",
+        "legacy/app.js": "7f2f8287bccbbd3102849bb4269c8351291dc1b590a995e2632a88f39bb342d7",
+        "legacy/core.js": "36984a2294bcd808d7d654345905f2732f8ee82f8a9ccc25899e33b3e05a03d4"
+      }
+    }
+  ]
+}

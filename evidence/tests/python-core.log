@@ -1,0 +1,36 @@
+test_actual_create_export_and_head (test_http.HttpTests.test_actual_create_export_and_head) ... ok
+test_cross_origin_host_and_asset_allowlist (test_http.HttpTests.test_cross_origin_host_and_asset_allowlist) ... ok
+test_drip_body_is_bounded_by_absolute_deadline (test_http.HttpTests.test_drip_body_is_bounded_by_absolute_deadline) ... ok
+test_review_invalid_nested_type_returns_400 (test_http.HttpTests.test_review_invalid_nested_type_returns_400) ... ok
+test_strict_json_and_types (test_http.HttpTests.test_strict_json_and_types) ... ok
+test_bad_envelopes_rejected (test_native.NativeTests.test_bad_envelopes_rejected) ... ok
+test_exact_floats_and_numeric_signed_zero (test_native.NativeTests.test_exact_floats_and_numeric_signed_zero) ... ok
+test_float64_interop (test_native.NativeTests.test_float64_interop) ... ok
+test_noncanonical_float32_high_bits_rejected (test_native.NativeTests.test_noncanonical_float32_high_bits_rejected) ... ok
+test_owned_native_exits_when_owner_pipe_closes (test_native.NativeTests.test_owned_native_exits_when_owner_pipe_closes) ... ok
+test_ranges_are_bounded_without_truncating_counts (test_native.NativeTests.test_ranges_are_bounded_without_truncating_counts) ... ok
+test_timestamp_and_sequence_failures (test_native.NativeTests.test_timestamp_and_sequence_failures) ... ok
+test_unknown_raw_clock_units_do_not_produce_seconds_gap (test_native.NativeTests.test_unknown_raw_clock_units_do_not_produce_seconds_gap) ... ok
+test_actual_native_timeout_is_reaped_then_next_scan_works (test_source.SourceTests.test_actual_native_timeout_is_reaped_then_next_scan_works) ... ok
+test_both_full_native_reports_match_independent_hdf_oracle (test_source.SourceTests.test_both_full_native_reports_match_independent_hdf_oracle) ... ok
+test_changed_cache_cannot_replace_accepted_source_bytes (test_source.SourceTests.test_changed_cache_cannot_replace_accepted_source_bytes) ... ok
+test_exact_bits_and_authored_lineage (test_source.SourceTests.test_exact_bits_and_authored_lineage) ... ok
+test_method_change_before_execution_rejected (test_source.SourceTests.test_method_change_before_execution_rejected) ... ok
+test_oracle_rejects_missing_signal_wrong_count_and_changed_method (test_source.SourceTests.test_oracle_rejects_missing_signal_wrong_count_and_changed_method) ... ok
+test_source_metadata_conflict_is_visible (test_source.SourceTests.test_source_metadata_conflict_is_visible) ... ok
+test_cancel_wins_before_publication (test_store.StoreTests.test_cancel_wins_before_publication) ... ok
+test_concurrent_idempotent_create (test_store.StoreTests.test_concurrent_idempotent_create) ... ok
+test_key_conflict_and_method_change (test_store.StoreTests.test_key_conflict_and_method_change) ... ok
+test_old_method_fails_closed_on_recovery (test_store.StoreTests.test_old_method_fails_closed_on_recovery) ... ok
+test_publication_wins_before_cancel (test_store.StoreTests.test_publication_wins_before_cancel) ... ok
+test_real_cancel_publish_race_exposes_exactly_one_terminal_outcome (test_store.StoreTests.test_real_cancel_publish_race_exposes_exactly_one_terminal_outcome) ... ok
+test_recovery_fences_old_attempt (test_store.StoreTests.test_recovery_fences_old_attempt) ... ok
+test_review_compare_and_swap_has_one_winner (test_store.StoreTests.test_review_compare_and_swap_has_one_winner) ... ok
+test_review_retry_is_original_receipt (test_store.StoreTests.test_review_retry_is_original_receipt) ... ok
+test_review_type_and_json_rejection (test_store.StoreTests.test_review_type_and_json_rejection) ... ok
+test_terminal_review_and_events_are_immutable (test_store.StoreTests.test_terminal_review_and_events_are_immutable) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 25.365s
+
+OK

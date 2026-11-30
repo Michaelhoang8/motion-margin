@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "study": "a95b739766be4dfa9b34e93031fcc36a",
+  "download_sha256": "1d3e45cdefbee59161d092c6bdd1cce8dc99baa4fc7dbed163b7d4d186f60484",
+  "report_sha256": "7d044f7189140de5906b25217291ad2ecab4fe1462149c1ecf0d539e7d67749a",
+  "exact_sqlite_snapshot_matches_download": true,
+  "read_only_database": ".runtime/demo-final/studies.sqlite",
+  "review_count": 1,
+  "review_revision": 1,
+  "review_channel": "original:CAN/VehicleSpeed",
+  "event_kinds": [
+    "queued",
+    "running",
+    "completed"
+  ],
+  "sql_views": {
+    "signals": 303,
+    "analyzed_rows": 7509249,
+    "identical_can_values": 2850045,
+    "changed_can_values": 0
+  },
+  "scope": "Independent raw HDF oracle is in browser-oracle.json; this check reconciles exact native browser download with read-only SQLite rows, ordered events/reviews and SQL views. No browser interaction performed by this script."
+}
