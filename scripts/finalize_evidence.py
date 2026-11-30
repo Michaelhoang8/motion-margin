@@ -35,6 +35,7 @@ def run():
 
     qualified = list((ROOT / "evidence/qualification").glob("*.json.gz"))
     qualified.extend((ROOT / "evidence/native-guard").glob("qualification-*/*.json.gz"))
+    qualified.extend((ROOT / "evidence/ci").glob("native-recovery-*/*.json.gz"))
     for path in sorted(qualified):
         document = json.loads(gzip.decompress(path.read_bytes()))
         checked.append(
@@ -42,6 +43,7 @@ def run():
         )
     browser_studies = list((ROOT / "evidence/browser").glob("*study*.json*"))
     browser_studies.extend((ROOT / "evidence/native-guard").glob("browser-*-study.json"))
+    browser_studies.extend((ROOT / "evidence/ci").glob("real-browser-workflow/study.json"))
     if (ROOT / "evidence/browser-study.json").exists():
         browser_studies.append(ROOT / "evidence/browser-study.json")
     for path in sorted(browser_studies):
@@ -58,15 +60,22 @@ def run():
     tests = json.loads((ROOT / "evidence/tests/result.json").read_text())
     followup_path = ROOT / "evidence/frontend-followup.json"
     followup = json.loads(followup_path.read_text()) if followup_path.exists() else None
+    mobile_path = ROOT / "evidence/mobile-followup.json"
+    mobile = json.loads(mobile_path.read_text()) if mobile_path.exists() else None
     for name, digest in tests["source_sha256"].items():
         actual = sha(ROOT / name)
         if actual != digest:
+            mobile_change = mobile and mobile["changes"].get(name)
             assert (
-                followup
+                (mobile_change
+                and digest == mobile_change["before_sha256"]
+                and actual == mobile_change["after_sha256"]
+                and mobile["syntax_exit_code"] == 0)
+                or (followup
                 and name == followup["path"]
                 and digest == followup["before_sha256"]
                 and actual == followup["after_sha256"]
-                and followup["syntax_exit_code"] == 0
+                and followup["syntax_exit_code"] == 0)
             ), "test source changed without scoped follow-up: " + name
     font_manifest = json.loads((ROOT / "web/fonts/manifest.json").read_text())
     for entry in font_manifest["files"]:

@@ -18,6 +18,8 @@ The original clock's five distinct float32 values do **not** establish packet lo
 
 ## App in practice
 
+[Watch the actual automated browser workflow](evidence/ci/real-browser-workflow/workflow.mp4) · [Hosted Windows/Linux results and recording provenance](docs/CI.md)
+
 These are actual browser captures of the working local app, using licensed recorded telemetry and explicitly labeled authored faults. [Capture manifest](docs/screenshots/manifest.json) records dimensions, exact hashes and UI source identities. [Browser session](evidence/browser-session.json), [native download](evidence/browser-study.json), [independent HDF oracle](evidence/browser-oracle.json) and [read-only SQLite reconciliation](evidence/browser-sqlite-check.json) bind the screenshots to real execution.
 
 ![Recorded signal comparison and exact IEEE sample inspection](docs/screenshots/signal.jpg)
@@ -65,7 +67,9 @@ These are actual browser captures of the working local app, using licensed recor
 
 **Use the responsive mobile workbench.**
 
-![Use the responsive mobile workbench](docs/screenshots/mobile.jpg)
+![Readable mobile clock labels and stacked exact numeric fields](docs/screenshots/mobile-responsive.jpg)
+
+The [earlier mobile capture](docs/screenshots/mobile.jpg) remains available. The refreshed view uses plot-width-aware tick spacing and stacks long numeric values; [measured browser geometry](evidence/mobile-geometry.json) records the 390-pixel viewport.
 
 **Use the preserved dark Kalman and RTS app.**
 

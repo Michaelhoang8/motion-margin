@@ -8,3 +8,4 @@ sources/vehicle/CC-BY-4.0.txt -text -whitespace
 web/fonts/*OFL.txt -text -whitespace
 evidence/native-guard/** -text -whitespace
 evidence/methods/** -text -whitespace
+evidence/ci/** -text -whitespace

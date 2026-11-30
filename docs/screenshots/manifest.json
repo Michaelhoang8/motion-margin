@@ -3,7 +3,7 @@
   "capture": "Actual local CUA browser screenshots captured by root reviewer; no rendered mockups or reconstructed states",
   "browser_session": "../../evidence/browser-session.json",
   "method_identity": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1",
-  "visual_review": "Root inspected all captures; implementation owner independently inspected source, clocks, signal, nonfinite, mobile and legacy images. No severe layout issue found.",
+  "visual_review": "Root inspected all captures; implementation owner independently inspected source, clocks, signal, nonfinite, mobile and legacy images. No severe layout issue found. Follow-up mobile-responsive.jpg independently reviewed by root after mobile spacing correction; older captures retain their original source hashes.",
   "captures": [
     {
       "file": "docs/screenshots/new-study.jpg",
@@ -254,6 +254,25 @@
         "web/style.css": "e42ccd53a1b0579f5885c552a9636dfb295e9eeeb9825e36863f05fb489e58b0",
         "web/app.js": "bcec452bc5a5ab85071b856f91bd3f98085d47be5fa9876e1661f8362e25a1a9"
       }
+    },
+    {
+      "file": "docs/screenshots/mobile-responsive.jpg",
+      "width": 375,
+      "height": 2535,
+      "bytes": 113740,
+      "sha256": "50d5e0db409fbdd4ec6f30a9bf5fe5c1d22ce76b35bab68f68c7bbca969515d8",
+      "saved_at_filesystem_utc": "2026-11-30T00:58:10.687686+00:00",
+      "description": "Actual post-fix publisher study, source clocks at row1; mobile tick labels separated and long exact numeric values stacked.",
+      "ui_source_sha256": {
+        "web/index.html": "62d6d9a7d0a7880a92b213790c80d57267401d5ac0f71d23c0ddb5df9364c3f9",
+        "web/app.js": "7219e503450fbabdc3e0434f0e6f11c23f7b5abce871b68e0db4a9d9f1528dc4",
+        "web/style.css": "28b195c0ee668f83da27aeb10161d789e91ffdfdf6058f95caee6863f5f1c4b2"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "study_id": "6e73bb4e36d64e8da7f0eb0bcba6aa98"
     }
   ],
   "method_scope": "Top-level identity applies to the original thirteen captures; postfix-execution explicitly binds its new method identity."

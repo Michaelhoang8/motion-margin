@@ -261,12 +261,22 @@ function renderTrace() {
   const allValues = variants
     .flatMap((variant) => state.plots[variant].points.map((point) => point[2]))
     .filter(Number.isFinite);
-  const count = width < 500 ? 3 : 5;
+  // The clock view reserves a wider Y-axis gutter. Base density on the
+  // remaining plot width, not the outer SVG width, and retain both endpoints.
+  const longestLabel = Math.max(
+    number(state.start / 20, 1).length,
+    number((state.end - 1) / 20, 1).length,
+  );
+  const minimumTickSpacing = Math.max(80, longestLabel * 8 + 24);
+  const count = Math.max(
+    1,
+    Math.min(5, Math.floor((right - left) / minimumTickSpacing)),
+  );
   for (let i = 0; i <= count; i++) {
     const row = state.start + ((state.end - state.start - 1) * i) / count;
     const px = x(row);
     const anchor = i === 0 ? "start" : i === count ? "end" : "middle";
-    elements += `<path d="M${px},14V${height - 35}" stroke="#28373d" stroke-width="1"/><text x="${px}" y="${height - 12}" text-anchor="${anchor}">${number(row / 20, 1)}</text>`;
+    elements += `<path d="M${px},14V${height - 35}" stroke="#28373d" stroke-width="1"/><text class="x-tick" x="${px}" y="${height - 12}" text-anchor="${anchor}">${number(row / 20, 1)}</text>`;
   }
   variants.forEach((variant, index) => {
     const points = state.plots[variant].points;

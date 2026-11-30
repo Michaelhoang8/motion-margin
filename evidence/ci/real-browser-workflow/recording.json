@@ -1,0 +1,62 @@
+{
+  "scope": "Unedited automated Chromium workflow recording, not manual development or vehicle operation. MP4 is a viewing transcode of original WebM.",
+  "command": [
+    "C:\\Users\\monst\\Desktop\\ffmpeg-2024-01-04-git-33698ef891-full_build\\bin\\ffmpeg.exe",
+    "-y",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\motion-margin\\evidence\\ci\\real-browser-workflow\\recording\\56939fb692dd5bc1557a1af77f74bebf.webm",
+    "-c:v",
+    "libx264",
+    "-crf",
+    "23",
+    "-preset",
+    "medium",
+    "-threads",
+    "1",
+    "-pix_fmt",
+    "yuv420p",
+    "-movflags",
+    "+faststart",
+    "-an",
+    "C:\\Projects\\The Great Wall\\outputs\\standalone-apps\\motion-margin\\evidence\\ci\\real-browser-workflow\\workflow.mp4"
+  ],
+  "source": {
+    "path": "recording/56939fb692dd5bc1557a1af77f74bebf.webm",
+    "sha256": "8eebf813280306ca5c9595af7893e8e8951fc6bcccd5cc1948c97eee0e4bde26",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "width": 800,
+          "height": 554,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "9.000000"
+      }
+    }
+  },
+  "mp4": {
+    "path": "workflow.mp4",
+    "sha256": "72f9d90fd1fdd88d600f0e3e32004a0efc9646af2af57ca142ea674093a0f323",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 800,
+          "height": 554,
+          "r_frame_rate": "25/1"
+        }
+      ],
+      "format": {
+        "duration": "9.000000"
+      }
+    }
+  }
+}

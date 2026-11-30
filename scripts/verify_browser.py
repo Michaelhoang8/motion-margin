@@ -110,6 +110,29 @@ try:
         page.evaluate("window.scrollTo(0,0)")
         page.wait_for_timeout(300)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        mobile_axis = page.locator("#trace").evaluate(
+            """svg => {
+                const ticks = [...svg.querySelectorAll('.x-tick')].map(e => {
+                    const r = e.getBoundingClientRect();
+                    return {left:r.left, right:r.right, text:e.textContent};
+                });
+                const bounds = svg.getBoundingClientRect();
+                return {ticks, nonoverlap:ticks.every((t,i) =>
+                    t.left >= bounds.left && t.right <= bounds.right &&
+                    (!i || t.left - ticks[i-1].right >= 6))};
+            }"""
+        )
+        assert len(mobile_axis["ticks"]) >= 2 and mobile_axis["nonoverlap"], mobile_axis
+        mobile_samples = page.locator(".sample-numbers").evaluate_all(
+            """nodes => nodes.map(e => {
+                const boxes = [...e.children].map(c=>c.getBoundingClientRect());
+                return {stacked:boxes.length===2 &&
+                    Math.abs(boxes[0].left-boxes[1].left)<1 &&
+                    boxes[1].top>=boxes[0].bottom-1,
+                    valuesFit:[...e.querySelectorAll('dd')].every(d=>d.scrollWidth<=d.clientWidth)};
+            })"""
+        )
+        assert mobile_samples and all(r["stacked"] and r["valuesFit"] for r in mobile_samples), mobile_samples
         page.screenshot(path=str(OUT / "mobile.png"), full_page=True)
         page.get_by_role("link", name="Legacy Kalman / RTS study", exact=True).click()
         expect(page.locator("#chart")).to_be_visible()
@@ -125,6 +148,8 @@ try:
                     "axis_labels_clipped": clipped,
                     "desktop": [1440, 1000],
                     "mobile": [390, 844],
+                    "mobile_axis_geometry": mobile_axis,
+                    "mobile_sample_geometry": mobile_samples,
                     "recording": "Automated browser workflow; not manual development or vehicle operation",
                 },
                 indent=2,

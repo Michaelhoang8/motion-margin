@@ -1,0 +1,378 @@
+{
+  "run_id": 46330650449,
+  "run_url": "https://github.com/Michaelhoang8/motion-margin/actions/runs/46330650449",
+  "head_sha": "3d143d7ff6090002e1ff76676020ed9fb476310d",
+  "artifacts": [
+    {
+      "id": 15337688206,
+      "name": "native-recovery-Linux",
+      "size_in_bytes": 33577,
+      "url": "https://api.github.com/repos/Michaelhoang8/motion-margin/actions/artifacts/15337688206",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/motion-margin/actions/artifacts/15337688206/zip",
+      "expired": false,
+      "created_at": "2026-11-30T00:44:52Z",
+      "expires_at": "2027-02-28T00:43:59Z",
+      "updated_at": "2026-11-30T00:44:52Z",
+      "digest": "sha256:362dd3b5404fc1504d7b158a679bbaee36d517e7b649d2dc86fdce48c5af33d1",
+      "workflow_run": {
+        "id": 46330650449,
+        "repository_id": 1456689786,
+        "head_repository_id": 1456689786,
+        "head_branch": "main",
+        "head_sha": "3d143d7ff6090002e1ff76676020ed9fb476310d"
+      }
+    },
+    {
+      "id": 15337393003,
+      "name": "real-browser-workflow",
+      "size_in_bytes": 15143608,
+      "url": "https://api.github.com/repos/Michaelhoang8/motion-margin/actions/artifacts/15337393003",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/motion-margin/actions/artifacts/15337393003/zip",
+      "expired": false,
+      "created_at": "2026-11-30T00:44:49Z",
+      "expires_at": "2027-02-28T00:43:59Z",
+      "updated_at": "2026-11-30T00:44:49Z",
+      "digest": "sha256:3e1eb074188cccd9aad7939de3e8f10be2e3a1d0a2483f015bff66d5a76cd52b",
+      "workflow_run": {
+        "id": 46330650449,
+        "repository_id": 1456689786,
+        "head_repository_id": 1456689786,
+        "head_branch": "main",
+        "head_sha": "3d143d7ff6090002e1ff76676020ed9fb476310d"
+      }
+    },
+    {
+      "id": 15336734708,
+      "name": "native-recovery-Windows",
+      "size_in_bytes": 33762,
+      "url": "https://api.github.com/repos/Michaelhoang8/motion-margin/actions/artifacts/15336734708",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/motion-margin/actions/artifacts/15336734708/zip",
+      "expired": false,
+      "created_at": "2026-11-30T00:45:23Z",
+      "expires_at": "2027-02-28T00:43:59Z",
+      "updated_at": "2026-11-30T00:45:23Z",
+      "digest": "sha256:9070b9dda44970ad3f9d32780fc72e2b0548faeda95f2373754a615cc5ed8e86",
+      "workflow_run": {
+        "id": 46330650449,
+        "repository_id": 1456689786,
+        "head_repository_id": 1456689786,
+        "head_branch": "main",
+        "head_sha": "3d143d7ff6090002e1ff76676020ed9fb476310d"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": 141559440481,
+      "name": "browser",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46330650449,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -r requirements.txt playwright==1.58.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python scripts/build_native.py --compiler g++",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/verify_browser.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    },
+    {
+      "id": 141559440727,
+      "name": "native (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46330650449,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m pip install -r requirements.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python scripts/fetch_windows_toolchain.py",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/build_native.py --compiler .runtime/toolchain/llvm-mingw-20261117-ucrt-x86_64/bin/clang++.exe",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Run python scripts/build_native.py --compiler g++",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run npm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run npm run check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run python scripts/qualify.py --output .runtime/ci-qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        }
+      ]
+    },
+    {
+      "id": 141559440876,
+      "name": "native (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46330650449,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m pip install -r requirements.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python scripts/fetch_windows_toolchain.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/build_native.py --compiler .runtime/toolchain/llvm-mingw-20261117-ucrt-x86_64/bin/clang++.exe",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python scripts/build_native.py --compiler g++",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run npm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run npm run check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run python scripts/qualify.py --output .runtime/ci-qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        }
+      ]
+    }
+  ]
+}

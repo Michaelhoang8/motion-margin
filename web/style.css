@@ -1012,7 +1012,10 @@ dialog h3 {
     border-top: 1px solid var(--line);
   }
   .sample-numbers {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sample-numbers dd {
+    overflow-wrap: anywhere;
   }
   .review-fields {
     grid-template-columns: 1fr;
