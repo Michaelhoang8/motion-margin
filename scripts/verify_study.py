@@ -94,7 +94,7 @@ def expected(array, variant, name, scenario):
     }
 
 
-def verify(document, source_root=None, check_method=True):
+def verify(document, source_root=None, check_method=True, method_root=None):
     report = document["report"] if "report" in document else document
     if report["schema"] != 1 or report["scenario"] not in (
         "publisher",
@@ -126,7 +126,9 @@ def verify(document, source_root=None, check_method=True):
         }
         assert set(binding["sources"]) == expected_files, "exact method inventory"
         for name, digest in binding["sources"].items():
-            assert sha((ROOT / name).read_bytes()) == digest, name + " source changed"
+            assert sha((Path(method_root or ROOT) / name).read_bytes()) == digest, (
+                name + " source changed"
+            )
     source_root = Path(source_root or ROOT / "sources/vehicle")
     manifest_raw = (source_root / "manifest.json").read_bytes()
     assert sha(manifest_raw) == binding["source_identity"], "publisher manifest"
@@ -226,11 +228,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("study", type=Path)
     parser.add_argument("--report", type=Path)
+    parser.add_argument(
+        "--method-snapshot", type=Path,
+        help="Explicit archived method directory; every captured source hash still must match",
+    )
     args = parser.parse_args()
     raw = args.study.read_bytes()
     if args.study.suffix == ".gz":
         raw = gzip.decompress(raw)
-    result = verify(json.loads(raw))
+    result = verify(json.loads(raw), method_root=args.method_snapshot)
     output = json.dumps(result, indent=2) + "\n"
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)

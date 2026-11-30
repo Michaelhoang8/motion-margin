@@ -13,7 +13,7 @@ BINARY = (
 
 
 def tape(values, width=4, elapsed=True, name="revised:test"):
-    raw = b"MARGIN01" + struct.pack("<I", 1)
+    raw = bytearray(b"MARGIN01" + struct.pack("<I", 1))
     label = name.encode()
     raw += (
         struct.pack("<H", len(label))
@@ -25,7 +25,7 @@ def tape(values, width=4, elapsed=True, name="revised:test"):
             struct.pack("<f" if width == 4 else "<d", n), "little"
         )
         raw += struct.pack("<IQQ", ordinal, bits(value), bits(clock))
-    return raw
+    return bytes(raw)
 
 
 class NativeTests(unittest.TestCase):
@@ -104,6 +104,42 @@ class NativeTests(unittest.TestCase):
         raw = bytearray(tape([(0, 1, 0)]))
         raw[-12] = 1
         self.scan(bytes(raw), False)
+
+    def test_owned_native_finishes_while_owner_keeps_pipe_open(self):
+        self.check_owned_completion(tape([(0, 1, 0)]), 0)
+
+    def test_owned_native_rejects_while_owner_keeps_pipe_open(self):
+        self.check_owned_completion(b"INVALID!", 2)
+
+    def check_owned_completion(self, raw, expected_code):
+        # Do not use communicate(): it closes stdin and would hide the shutdown
+        # deadlock this test guards against on Linux's buffered C++ streams.
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "tape.bin"
+            path.write_bytes(raw)
+            with (Path(folder) / "stdout").open("w+b") as out:
+                with (Path(folder) / "stderr").open("w+b") as err:
+                    child = subprocess.Popen(
+                        [str(BINARY), str(path), "--owned"],
+                        stdin=subprocess.PIPE,
+                        stdout=out,
+                        stderr=err,
+                    )
+                    try:
+                        self.assertEqual(child.wait(timeout=3), expected_code)
+                        self.assertFalse(child.stdin.closed)
+                        out.seek(0)
+                        err.seek(0)
+                        if expected_code == 0:
+                            self.assertEqual(json.load(out)["total_rows"], 1)
+                            self.assertEqual(err.read(), b"")
+                        else:
+                            self.assertIn(b"bad tape magic", err.read())
+                    finally:
+                        if child.poll() is None:
+                            child.kill()
+                        child.wait(timeout=5)
+                        child.stdin.close()
 
     def test_owned_native_exits_when_owner_pipe_closes(self):
         with tempfile.TemporaryDirectory() as folder:

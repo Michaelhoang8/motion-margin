@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cmath>
+#include <cerrno>
 #include <cstdint>
 #include <cstring>
 #include <cstdlib>
@@ -14,6 +15,12 @@
 #include <unordered_set>
 #include <utility>
 #include <vector>
+
+#ifdef _WIN32
+#include <io.h>
+#else
+#include <unistd.h>
+#endif
 
 // Wire values are explicitly little-endian. Never reinterpret host-packed structs.
 static uint64_t read_uint(std::istream& in, unsigned bytes) {
@@ -168,7 +175,19 @@ int main(int argc, char** argv) {
         if (argc == 3) {
             if (std::string(argv[2]) != "--owned") throw std::runtime_error("unknown option");
             std::thread([] {
-                while (std::cin.get() != EOF) {}
+                // A blocked iostream/stdio read can retain a stream lock during
+                // process teardown. Read only the private descriptor so normal
+                // completion never depends on the owner closing its pipe first.
+                char byte;
+                for (;;) {
+#ifdef _WIN32
+                    const auto received = _read(0, &byte, 1);
+#else
+                    const auto received = ::read(STDIN_FILENO, &byte, 1);
+#endif
+                    if (received > 0 || (received < 0 && errno == EINTR)) continue;
+                    break;
+                }
                 std::_Exit(71); // Private owner pipe closes on parent death.
             }).detach();
         }

@@ -8,6 +8,8 @@ test_exact_floats_and_numeric_signed_zero (test_native.NativeTests.test_exact_fl
 test_float64_interop (test_native.NativeTests.test_float64_interop) ... ok
 test_noncanonical_float32_high_bits_rejected (test_native.NativeTests.test_noncanonical_float32_high_bits_rejected) ... ok
 test_owned_native_exits_when_owner_pipe_closes (test_native.NativeTests.test_owned_native_exits_when_owner_pipe_closes) ... ok
+test_owned_native_finishes_while_owner_keeps_pipe_open (test_native.NativeTests.test_owned_native_finishes_while_owner_keeps_pipe_open) ... ok
+test_owned_native_rejects_while_owner_keeps_pipe_open (test_native.NativeTests.test_owned_native_rejects_while_owner_keeps_pipe_open) ... ok
 test_ranges_are_bounded_without_truncating_counts (test_native.NativeTests.test_ranges_are_bounded_without_truncating_counts) ... ok
 test_timestamp_and_sequence_failures (test_native.NativeTests.test_timestamp_and_sequence_failures) ... ok
 test_unknown_raw_clock_units_do_not_produce_seconds_gap (test_native.NativeTests.test_unknown_raw_clock_units_do_not_produce_seconds_gap) ... ok
@@ -31,6 +33,6 @@ test_review_type_and_json_rejection (test_store.StoreTests.test_review_type_and_
 test_terminal_review_and_events_are_immutable (test_store.StoreTests.test_terminal_review_and_events_are_immutable) ... ok
 
 ----------------------------------------------------------------------
-Ran 31 tests in 25.365s
+Ran 33 tests in 13.119s
 
 OK

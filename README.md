@@ -71,6 +71,12 @@ These are actual browser captures of the working local app, using licensed recor
 
 ![Use the preserved dark Kalman and RTS app](docs/screenshots/legacy.jpg)
 
+**Verify a fresh study after the native process-ownership fix.**
+
+![Fresh post-fix publisher study completed on its first owned worker attempt](docs/screenshots/postfix-execution.jpg)
+
+The additional post-fix capture binds a new actual UI-created study to its [native download and independent source/SQLite check](evidence/native-guard/browser-postfix-oracle.json). The original thirteen captures remain unchanged.
+
 The conflict screenshot preserves the actual rejected-save state immediately before the X-axis endpoint-label fix. That display-only change did not alter the analysis method or exported report. Other plot captures were refreshed. The legacy screenshot uses its separate authored example, not the recorded vehicle data.
 
 </details>
@@ -113,7 +119,7 @@ python scripts/verify_study.py .runtime/my-qualification/recovered.json.gz
 
 Run the original HTTP test from `legacy/` with `python -m unittest discover -s tests -v`.
 
-Retained local evidence covers **31 new Python tests**, **6 unchanged legacy Node tests**, **1 legacy HTTP test**, complete independent source reconciliation, two normal owned-worker runs, a real kill-before-publication/restart, and owner-pipe EOF recovery. [Qualification evidence](evidence/qualification/qualification.json), [publisher oracle](evidence/qualification/publisher-oracle.json), [authored-fault oracle](evidence/qualification/authored-faults-oracle.json) and [recovery oracle](evidence/qualification/recovery-oracle.json) give the actual execution scope. Hosted Windows/Linux and browser-recording workflows are defined; hosted success is recorded only after execution.
+Retained local evidence covers **33 new Python tests**, **6 unchanged legacy Node tests**, **1 legacy HTTP test**, complete independent source reconciliation, two normal owned-worker runs, a real kill-before-publication/restart, and owner-pipe EOF recovery. [Qualification evidence](evidence/qualification/qualification.json), [publisher oracle](evidence/qualification/publisher-oracle.json), [authored-fault oracle](evidence/qualification/authored-faults-oracle.json) and [recovery oracle](evidence/qualification/recovery-oracle.json) give the actual execution scope. The initial hosted Linux run exposed a native shutdown deadlock. The [descriptor-ownership fix](docs/NATIVE_GUARD_FIX.md) now passes the 33-test suite and four recovery scenarios on both local Windows and isolated Linux. The original browser exports and screenshots retain their captured method. Hosted follow-up success is recorded only after execution.
 
 ## Engineering context
 

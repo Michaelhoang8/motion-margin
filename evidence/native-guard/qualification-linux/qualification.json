@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "at": "2026-11-30T00:36:23.240617+00:00",
+  "platform": "linux",
+  "python": "3.13.18",
+  "scenarios": [
+    {
+      "kind": "publisher",
+      "study": "48e2c0ebf55947ecb7aa4ad2303e74b2",
+      "state": "completed",
+      "owned_worker_exit_code": 0,
+      "report_sha256": "acecb2655f7dc464c399c13f800c7ea101a91e8c477f37ff01f5ac68624ed436",
+      "export_sha256": "caa718a34caa76ddd06c8504c3234eaf2af0a212e912fe74b5c8fddbb17d29c7",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "publisher",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "ea291d2f92b3847114a24d73a0661e3800eb2c05eb9ed202eb6fef504974528d",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports"
+      }
+    },
+    {
+      "kind": "authored-faults",
+      "study": "3d2af9c67e92447daf17d68444c3a270",
+      "state": "completed",
+      "owned_worker_exit_code": 0,
+      "report_sha256": "9fd57757d3407f39e36ef50f1db9efc51e46be5186e6b72878d8f806d0478940",
+      "export_sha256": "4f3b4333ed2e075cd3599c63caa8956a2e6cd3f4ddc5dab816fec57b482e34ad",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "authored-faults",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "ea291d2f92b3847114a24d73a0661e3800eb2c05eb9ed202eb6fef504974528d",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports"
+      }
+    },
+    {
+      "kind": "process-kill-before-publication",
+      "pid": 160,
+      "exit_code": -9,
+      "marker": "829e454be857436ebce32d6fa6de9df5:1",
+      "before": {
+        "state": "running",
+        "report": null,
+        "attempt": 1
+      },
+      "after": {
+        "state": "completed",
+        "attempt": 2,
+        "report_sha256": "a538087768ccace8c478c28339050e96a650900e554298269d82b490ddc4e209"
+      },
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "publisher",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "ea291d2f92b3847114a24d73a0661e3800eb2c05eb9ed202eb6fef504974528d",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports"
+      }
+    },
+    {
+      "kind": "owner-pipe-EOF",
+      "pid": 178,
+      "exit_code": 71,
+      "observed_exit_seconds": 0.02426991500033182,
+      "state": "cancelled",
+      "report": null
+    }
+  ],
+  "method_identity": "ea291d2f92b3847114a24d73a0661e3800eb2c05eb9ed202eb6fef504974528d",
+  "build": {
+    "schema": 1,
+    "compiler": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)",
+    "flags": [
+      "-std=c++17",
+      "-O2",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread"
+    ],
+    "source_sha256": "237bf72cdb75f73794faf1ccd3ee52fa9d229c046facf8c225aab94639f1fe6f",
+    "binary_sha256": "1da857fd79d42cc8459da0e6e074e7f6391ca0e727341da36d71ca6a9d936c3d"
+  },
+  "limits": [
+    "Process termination and SQLite transaction recovery, not power-loss or filesystem fault certification",
+    "Fixture fault recipe is authored; publisher files remain byte-identical",
+    "Observed wall times describe this machine and cached local source reads"
+  ]
+}

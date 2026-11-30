@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "study": "6e73bb4e36d64e8da7f0eb0bcba6aa98",
+  "download_sha256": "e614ac67a71afa01609c337016b2d0160cb53dcd3c99f50010285bd338df3ff1",
+  "report_sha256": "6fc41e0fa5dcaee0e0f0183404a277a19902f146a316619d8132b0dea19e4c92",
+  "method_identity": "1972dfe4f3fb4dec86e8002ec4233923b94f8a85bb919ddadcd586b0a6cb6ae5",
+  "oracle": {
+    "schema": 1,
+    "status": "passed",
+    "scenario": "publisher",
+    "channels": 303,
+    "native_rows_reconciled": 7509249,
+    "shared_channels": 150,
+    "identical_can_value_bits": 2850045,
+    "method_identity": "1972dfe4f3fb4dec86e8002ec4233923b94f8a85bb919ddadcd586b0a6cb6ae5",
+    "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports"
+  },
+  "exact_readonly_sqlite_match": true,
+  "sql_views": {
+    "signals": 303,
+    "analyzed_rows": 7509249,
+    "identical_can_values": 2850045,
+    "changed_can_values": 0
+  },
+  "review_count": 0,
+  "events": [
+    {
+      "at": "2026-11-30T00:40:02.796976+00:00",
+      "detail": "Awaiting owned worker",
+      "kind": "queued",
+      "seq": 10,
+      "study": "6e73bb4e36d64e8da7f0eb0bcba6aa98"
+    },
+    {
+      "at": "2026-11-30T00:40:02.961756+00:00",
+      "detail": "Worker attempt 1",
+      "kind": "running",
+      "seq": 11,
+      "study": "6e73bb4e36d64e8da7f0eb0bcba6aa98"
+    },
+    {
+      "at": "2026-11-30T00:40:04.913047+00:00",
+      "detail": "Atomic report published: 6fc41e0fa5dcaee0e0f0183404a277a19902f146a316619d8132b0dea19e4c92",
+      "kind": "completed",
+      "seq": 12,
+      "study": "6e73bb4e36d64e8da7f0eb0bcba6aa98"
+    }
+  ],
+  "scope": "Actual root CUA-created post-fix study/download; this independent script decoded source HDF and reconciled the complete receipt against read-only SQLite. No browser interaction by script."
+}

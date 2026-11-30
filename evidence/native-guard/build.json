@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "compiler": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-ffp-contract=off",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pthread"
+  ],
+  "source_sha256": "237bf72cdb75f73794faf1ccd3ee52fa9d229c046facf8c225aab94639f1fe6f",
+  "binary_sha256": "1da857fd79d42cc8459da0e6e074e7f6391ca0e727341da36d71ca6a9d936c3d"
+}

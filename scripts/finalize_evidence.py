@@ -19,12 +19,29 @@ def sha(path):
 
 def run():
     checked = []
-    for path in sorted((ROOT / "evidence/qualification").glob("*.json.gz")):
+    snapshots = json.loads((ROOT / "evidence/methods/manifest.json").read_text())["methods"]
+
+    def reconcile(document):
+        report = document.get("report", document)
+        snapshot = snapshots.get(report["method_identity"])
+        method_root = None
+        if snapshot:
+            assert snapshot["sources"] == report["binding"]["sources"], "snapshot binding"
+            method_root = ROOT / "evidence/methods" / snapshot["path"]
+            assert method_root.resolve().is_relative_to((ROOT / "evidence/methods").resolve())
+        result = verify(document, method_root=method_root)
+        result["method_scope"] = "explicit archived source snapshot" if snapshot else "current checkout"
+        return result
+
+    qualified = list((ROOT / "evidence/qualification").glob("*.json.gz"))
+    qualified.extend((ROOT / "evidence/native-guard").glob("qualification-*/*.json.gz"))
+    for path in sorted(qualified):
         document = json.loads(gzip.decompress(path.read_bytes()))
         checked.append(
-            {"path": path.relative_to(ROOT).as_posix(), "oracle": verify(document)}
+            {"path": path.relative_to(ROOT).as_posix(), "oracle": reconcile(document)}
         )
     browser_studies = list((ROOT / "evidence/browser").glob("*study*.json*"))
+    browser_studies.extend((ROOT / "evidence/native-guard").glob("browser-*-study.json"))
     if (ROOT / "evidence/browser-study.json").exists():
         browser_studies.append(ROOT / "evidence/browser-study.json")
     for path in sorted(browser_studies):
@@ -34,7 +51,7 @@ def run():
         checked.append(
             {
                 "path": path.relative_to(ROOT).as_posix(),
-                "oracle": verify(json.loads(raw)),
+                "oracle": reconcile(json.loads(raw)),
             }
         )
     assert len(checked) >= 3, "missing complete qualification studies"

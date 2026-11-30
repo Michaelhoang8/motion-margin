@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "methods": {
+    "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1": {
+      "path": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1",
+      "sources": {
+        "cpp/scan.cpp": "e190c4f438018dbd6b3710bfc6249c0f79420828dfd88c17d3cd035f5b850a81",
+        "motion/contract.py": "28c208c03cf28fc06c06bab8e26e1fe5eaba46454f192ec03c178bb7e57d2cb7",
+        "motion/engine.py": "b23bd19baf05b2077fa6b8cdc88a91983cf9484a976f5e4687b4e6d3954aa33e",
+        "motion/source.py": "7c5625cc80ec71240f035d052929f89351275f2d514088985a512dc9b5ea4455",
+        "motion/store.py": "a1c982baee8cf07a51750f58ad733b7b641ffcc0935211a153e649213389fbbe",
+        "motion/worker.py": "a8313c6b644cfdd2ca7a140d30c7599a0a2e0dc07fcd51fb5f599a3d09f6e715"
+      },
+      "reason": "Exact method sources captured before the native descriptor-ownership fix; original browser and qualification reports retain this identity."
+    }
+  }
+}

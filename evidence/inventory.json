@@ -3,6 +3,96 @@
   "status": "passed",
   "verified_studies": [
     {
+      "path": "evidence/native-guard/qualification-linux/authored-faults.json.gz",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "authored-faults",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "ea291d2f92b3847114a24d73a0661e3800eb2c05eb9ed202eb6fef504974528d",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "current checkout"
+      }
+    },
+    {
+      "path": "evidence/native-guard/qualification-linux/publisher.json.gz",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "publisher",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "ea291d2f92b3847114a24d73a0661e3800eb2c05eb9ed202eb6fef504974528d",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "current checkout"
+      }
+    },
+    {
+      "path": "evidence/native-guard/qualification-linux/recovered.json.gz",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "publisher",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "ea291d2f92b3847114a24d73a0661e3800eb2c05eb9ed202eb6fef504974528d",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "current checkout"
+      }
+    },
+    {
+      "path": "evidence/native-guard/qualification-windows/authored-faults.json.gz",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "authored-faults",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "1972dfe4f3fb4dec86e8002ec4233923b94f8a85bb919ddadcd586b0a6cb6ae5",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "current checkout"
+      }
+    },
+    {
+      "path": "evidence/native-guard/qualification-windows/publisher.json.gz",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "publisher",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "1972dfe4f3fb4dec86e8002ec4233923b94f8a85bb919ddadcd586b0a6cb6ae5",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "current checkout"
+      }
+    },
+    {
+      "path": "evidence/native-guard/qualification-windows/recovered.json.gz",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "publisher",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "1972dfe4f3fb4dec86e8002ec4233923b94f8a85bb919ddadcd586b0a6cb6ae5",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "current checkout"
+      }
+    },
+    {
       "path": "evidence/qualification/authored-faults.json.gz",
       "oracle": {
         "schema": 1,
@@ -13,7 +103,8 @@
         "shared_channels": 150,
         "identical_can_value_bits": 2850045,
         "method_identity": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1",
-        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports"
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "explicit archived source snapshot"
       }
     },
     {
@@ -27,7 +118,8 @@
         "shared_channels": 150,
         "identical_can_value_bits": 2850045,
         "method_identity": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1",
-        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports"
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "explicit archived source snapshot"
       }
     },
     {
@@ -41,7 +133,8 @@
         "shared_channels": 150,
         "identical_can_value_bits": 2850045,
         "method_identity": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1",
-        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports"
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "explicit archived source snapshot"
       }
     },
     {
@@ -55,16 +148,32 @@
         "shared_channels": 150,
         "identical_can_value_bits": 2850045,
         "method_identity": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1",
-        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports"
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "explicit archived source snapshot"
+      }
+    },
+    {
+      "path": "evidence/native-guard/browser-postfix-study.json",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "publisher",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "1972dfe4f3fb4dec86e8002ec4233923b94f8a85bb919ddadcd586b0a6cb6ae5",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "current checkout"
       }
     }
   ],
-  "checked_local_links": 49,
+  "checked_local_links": 62,
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 203,
-      "sha256": "3233c3b00135bea5d431cedb1085e30b970fe8c49537567cf2b42b35f49178ba"
+      "bytes": 284,
+      "sha256": "3109f8bcd1dff88df01800253f6a81f7577d064290c710771bfd4e525850feba"
     },
     {
       "path": ".github/workflows/test.yml",
@@ -78,8 +187,8 @@
     },
     {
       "path": "cpp/scan.cpp",
-      "bytes": 7932,
-      "sha256": "e190c4f438018dbd6b3710bfc6249c0f79420828dfd88c17d3cd035f5b850a81"
+      "bytes": 8553,
+      "sha256": "237bf72cdb75f73794faf1ccd3ee52fa9d229c046facf8c225aab94639f1fe6f"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -95,6 +204,11 @@
       "path": "docs/job-source.json",
       "bytes": 1905,
       "sha256": "913b1c3f0dbca4d62a94ffa37fb786253b9a43fc76b0754e6c47d7d154a6ddf4"
+    },
+    {
+      "path": "docs/NATIVE_GUARD_FIX.md",
+      "bytes": 4215,
+      "sha256": "5f54d5ef89194a0651d267881dc9d1613545b3629c71f45369667a150d93d9db"
     },
     {
       "path": "docs/PROVENANCE.md",
@@ -138,8 +252,8 @@
     },
     {
       "path": "docs/screenshots/manifest.json",
-      "bytes": 15216,
-      "sha256": "99c5db3d67c3c6e07cf17d0012a00aa3b0e8c04cdafa07a8d2c98cca8d6488f7"
+      "bytes": 16334,
+      "sha256": "42acced98dc351e52e3062783b4122e89970a025ef79771b4a11eb64c8977183"
     },
     {
       "path": "docs/screenshots/mobile.jpg",
@@ -155,6 +269,11 @@
       "path": "docs/screenshots/nonfinite.jpg",
       "bytes": 153049,
       "sha256": "1a7f38ae7822bdb426fdd3c58ed34db7d75917a5afaa31e64280c0e401b72f63"
+    },
+    {
+      "path": "docs/screenshots/postfix-execution.jpg",
+      "bytes": 129446,
+      "sha256": "e9312918bf48d9af6730d871c5c56034541526efb28a172f635bfe006e34cd28"
     },
     {
       "path": "docs/screenshots/repeated-clock.jpg",
@@ -183,8 +302,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 4645,
-      "sha256": "96392e4b2e92f4832fdcf564a2b89863ac4e85a004ea7810667eaf8b34ca5e41"
+      "bytes": 6009,
+      "sha256": "53aca979e1582a923ded6405e0b18681725e533b6dee767dc9ff7a757301e83b"
     },
     {
       "path": "evidence/browser-oracle.json",
@@ -215,6 +334,201 @@
       "path": "evidence/lifecycle-review.json",
       "bytes": 2393,
       "sha256": "6c61e9fbd1190ae3b75c7af8809cc5c192e1bfa502e527cb5224fc80f4a53aad"
+    },
+    {
+      "path": "evidence/methods/dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1/cpp/scan.cpp",
+      "bytes": 7932,
+      "sha256": "e190c4f438018dbd6b3710bfc6249c0f79420828dfd88c17d3cd035f5b850a81"
+    },
+    {
+      "path": "evidence/methods/dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1/motion/contract.py",
+      "bytes": 1244,
+      "sha256": "28c208c03cf28fc06c06bab8e26e1fe5eaba46454f192ec03c178bb7e57d2cb7"
+    },
+    {
+      "path": "evidence/methods/dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1/motion/engine.py",
+      "bytes": 8894,
+      "sha256": "b23bd19baf05b2077fa6b8cdc88a91983cf9484a976f5e4687b4e6d3954aa33e"
+    },
+    {
+      "path": "evidence/methods/dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1/motion/source.py",
+      "bytes": 9846,
+      "sha256": "7c5625cc80ec71240f035d052929f89351275f2d514088985a512dc9b5ea4455"
+    },
+    {
+      "path": "evidence/methods/dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1/motion/store.py",
+      "bytes": 14214,
+      "sha256": "a1c982baee8cf07a51750f58ad733b7b641ffcc0935211a153e649213389fbbe"
+    },
+    {
+      "path": "evidence/methods/dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1/motion/worker.py",
+      "bytes": 2010,
+      "sha256": "a8313c6b644cfdd2ca7a140d30c7599a0a2e0dc07fcd51fb5f599a3d09f6e715"
+    },
+    {
+      "path": "evidence/methods/manifest.json",
+      "bytes": 957,
+      "sha256": "f5fe89e56de435d6f0cff7a63074592493b35d234274f76d0a13c3951715cd32"
+    },
+    {
+      "path": "evidence/native-guard/archived-method-check.json",
+      "bytes": 654,
+      "sha256": "9fe50a48700ad7754f5437c393bc02e1432ce3399912559ad7320f62754a0e36"
+    },
+    {
+      "path": "evidence/native-guard/before-result.json",
+      "bytes": 250,
+      "sha256": "32cff735cbad3f635914007aff040250ca615033491489285fef43f3da0dbbcc"
+    },
+    {
+      "path": "evidence/native-guard/browser-postfix-oracle.json",
+      "bytes": 1856,
+      "sha256": "906e93d5342e58b1e6c216555fc031ae1e7394b7d854151bf727db5c511616b5"
+    },
+    {
+      "path": "evidence/native-guard/browser-postfix-study.json",
+      "bytes": 259556,
+      "sha256": "e614ac67a71afa01609c337016b2d0160cb53dcd3c99f50010285bd338df3ff1"
+    },
+    {
+      "path": "evidence/native-guard/build.json",
+      "bytes": 386,
+      "sha256": "f0de280ac436497dfca4e54c96cdb5d3dfcdb0b5a3d04ac3670719ff1c17c00e"
+    },
+    {
+      "path": "evidence/native-guard/followup.json",
+      "bytes": 3630,
+      "sha256": "4e4e0eda7de4a7272176b861291cf19a4d981d05405a5dc10c8dea36950ce81a"
+    },
+    {
+      "path": "evidence/native-guard/full_after.py",
+      "bytes": 1556,
+      "sha256": "34fb861e26eea42275910dfd9aaafa57e1965fa028b4a3fe483bd77ee687d0a0"
+    },
+    {
+      "path": "evidence/native-guard/linux-python-core.log",
+      "bytes": 4027,
+      "sha256": "4a46744a52ce6a97d82c4b1e510d354504ac0153800a80f9aa5fe4ccff3866e8"
+    },
+    {
+      "path": "evidence/native-guard/linux-qualification.log",
+      "bytes": 132,
+      "sha256": "f68bc502ede3102730cc8763fabd78192bba73ad96314d4c46aa11e618b669aa"
+    },
+    {
+      "path": "evidence/native-guard/linux-result.json",
+      "bytes": 321,
+      "sha256": "f4ccb5817eaac4f29365b88948cf9fcbd55ecc7cf46f02938ee15500caf4cc08"
+    },
+    {
+      "path": "evidence/native-guard/native-tests.log",
+      "bytes": 1300,
+      "sha256": "4a699e104c87bc0c583943610c9871dc8fdc17f58db77fbafa549ba304f312b4"
+    },
+    {
+      "path": "evidence/native-guard/prior-tests/frontend-syntax.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/native-guard/prior-tests/legacy-http.log",
+      "bytes": 632,
+      "sha256": "8f79ce39e0ea4e070f2214326b489d231654166310c3b24741ffb3b1f536013f"
+    },
+    {
+      "path": "evidence/native-guard/prior-tests/legacy-node.log",
+      "bytes": 1462,
+      "sha256": "28fb8e2bb7973244f1434fdd4ea84918595f817535dc92695b62ca5c4dc90582"
+    },
+    {
+      "path": "evidence/native-guard/prior-tests/python-core.log",
+      "bytes": 3743,
+      "sha256": "65eff1e3b8237e30a9d5c1f4ad54b5c8e5b3ad606a34443fe8b41e9db511aabb"
+    },
+    {
+      "path": "evidence/native-guard/prior-tests/result.json",
+      "bytes": 2782,
+      "sha256": "16843f7d31f0aed5e2d9f66121c8a38e38a23c61eafb656eee3462cbd912e94b"
+    },
+    {
+      "path": "evidence/native-guard/qualification-linux/authored-faults-oracle.json",
+      "bytes": 414,
+      "sha256": "cae51779bd2256dd759131be7372721f3854191b6e91b66c69528dc7215635c6"
+    },
+    {
+      "path": "evidence/native-guard/qualification-linux/authored-faults.json.gz",
+      "bytes": 10258,
+      "sha256": "541c777552e565be19282766a84004c3cb08641a7c2dfc772c277545272f0c9a"
+    },
+    {
+      "path": "evidence/native-guard/qualification-linux/publisher-oracle.json",
+      "bytes": 408,
+      "sha256": "f507b59ee926863ffa9c53f5d581a260f06beb88f7c415fa2ae7edbd50999423"
+    },
+    {
+      "path": "evidence/native-guard/qualification-linux/publisher.json.gz",
+      "bytes": 10150,
+      "sha256": "f420044a1f389b0482d7bedf3f7b8d96def50b952d0e67e59362451acf4688e8"
+    },
+    {
+      "path": "evidence/native-guard/qualification-linux/qualification.json",
+      "bytes": 3679,
+      "sha256": "e6ffc0537d92ec32438a5b3ddd33d626d2f97fbd36f637eb492ebae8f356c281"
+    },
+    {
+      "path": "evidence/native-guard/qualification-linux/recovered.json.gz",
+      "bytes": 10246,
+      "sha256": "0f11dcc9a0dfb0860bee69e182bd66a64f6243d88852c0ef4b90382860e14882"
+    },
+    {
+      "path": "evidence/native-guard/qualification-linux/recovery-oracle.json",
+      "bytes": 408,
+      "sha256": "f507b59ee926863ffa9c53f5d581a260f06beb88f7c415fa2ae7edbd50999423"
+    },
+    {
+      "path": "evidence/native-guard/qualification-windows/authored-faults-oracle.json",
+      "bytes": 425,
+      "sha256": "39694e96d93442a6d2545c842116b5b46e48e83b84435390b7ec11af779d8b37"
+    },
+    {
+      "path": "evidence/native-guard/qualification-windows/authored-faults.json.gz",
+      "bytes": 10305,
+      "sha256": "549e2165e4bef662072c2c10e26a11f461c5d462d447c4c25c31f2eab4e3d941"
+    },
+    {
+      "path": "evidence/native-guard/qualification-windows/publisher-oracle.json",
+      "bytes": 419,
+      "sha256": "a1a26017daba3204e4192b3f30f0d42ec97aff3fdfa0635c883816bcfac9b10f"
+    },
+    {
+      "path": "evidence/native-guard/qualification-windows/publisher.json.gz",
+      "bytes": 10195,
+      "sha256": "be1f852408119f00999733ecf9dcb660a85283fa4435cfca02309cf068a96486"
+    },
+    {
+      "path": "evidence/native-guard/qualification-windows/qualification.json",
+      "bytes": 3841,
+      "sha256": "f3325d0e2fcb7d73fc0f5ce24bbb4db82210e51dacb0dfcfbb71309a6963fa47"
+    },
+    {
+      "path": "evidence/native-guard/qualification-windows/recovered.json.gz",
+      "bytes": 10290,
+      "sha256": "f07e8e025748c5e93017cb815220ba3fd1a8c868dacf24a09bd46b62e0861067"
+    },
+    {
+      "path": "evidence/native-guard/qualification-windows/recovery-oracle.json",
+      "bytes": 419,
+      "sha256": "a1a26017daba3204e4192b3f30f0d42ec97aff3fdfa0635c883816bcfac9b10f"
+    },
+    {
+      "path": "evidence/native-guard/reproduce.py",
+      "bytes": 1118,
+      "sha256": "05a965ac66f269b508a42fb4c5663ee98ab750bb704cb8fff19879c311af2791"
+    },
+    {
+      "path": "evidence/native-guard/test_after.py",
+      "bytes": 1100,
+      "sha256": "d33c0b7f768a36c7b3e4a6942118f75215246b0cbce732d366de7669a2e615ed"
     },
     {
       "path": "evidence/qualification/authored-faults-oracle.json",
@@ -264,22 +578,22 @@
     {
       "path": "evidence/tests/legacy-http.log",
       "bytes": 632,
-      "sha256": "8f79ce39e0ea4e070f2214326b489d231654166310c3b24741ffb3b1f536013f"
+      "sha256": "3dde572558a3e0f9228a22df9d00821f9817a95a5d2739c65c9a72712552f47e"
     },
     {
       "path": "evidence/tests/legacy-node.log",
-      "bytes": 1462,
-      "sha256": "28fb8e2bb7973244f1434fdd4ea84918595f817535dc92695b62ca5c4dc90582"
+      "bytes": 1463,
+      "sha256": "b31a4f26657b05b36fb2a21a0cef29fa291e24cc1dd122c53053677353534b78"
     },
     {
       "path": "evidence/tests/python-core.log",
-      "bytes": 3743,
-      "sha256": "65eff1e3b8237e30a9d5c1f4ad54b5c8e5b3ad606a34443fe8b41e9db511aabb"
+      "bytes": 4027,
+      "sha256": "88d0d1caf0ce9fcd8a85abd135b69e7ba4a04c39566fef50e8cabfda04ede867"
     },
     {
       "path": "evidence/tests/result.json",
-      "bytes": 2782,
-      "sha256": "16843f7d31f0aed5e2d9f66121c8a38e38a23c61eafb656eee3462cbd912e94b"
+      "bytes": 2781,
+      "sha256": "acc066513d1cf76fcdbaaa855c91bfc3c760cd41b32b32686cad3d808305ded0"
     },
     {
       "path": "legacy/app.js",
@@ -398,8 +712,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8019,
-      "sha256": "55d7d41a034041b5021d705375123a7c355ac294c6783ef367622b6e2f27f045"
+      "bytes": 8675,
+      "sha256": "4bb5cdba07f33d3038a9c900b5d201846f3a416c2ae135c7f55fe261b91fd0fd"
     },
     {
       "path": "requirements.txt",
@@ -423,8 +737,8 @@
     },
     {
       "path": "scripts/finalize_evidence.py",
-      "bytes": 3765,
-      "sha256": "4707812480452387a0f3a67dc3d13c127238a32371130709e7a693c6e9f7648a"
+      "bytes": 4707,
+      "sha256": "1f72b6fd8125616a1463fff25d0107955078c8b3fcfd1d23c0150a21fa0b3643"
     },
     {
       "path": "scripts/qualify.py",
@@ -443,8 +757,8 @@
     },
     {
       "path": "scripts/verify_study.py",
-      "bytes": 8900,
-      "sha256": "3b9ec160d899060ed76cabfe79e3fca03d173e51c5484b148535d4cba50dfa9c"
+      "bytes": 9172,
+      "sha256": "ea9789e93c54659e5bc0d7d2b15b3d8248686005c9ab0279c1614774d68ad0be"
     },
     {
       "path": "sources/vehicle/CC-BY-4.0.txt",
@@ -483,8 +797,8 @@
     },
     {
       "path": "tests/test_native.py",
-      "bytes": 4503,
-      "sha256": "b88755c3bb7e546cbce9ac8992575a287551b1a28b496d0a2039a2139d2acee6"
+      "bytes": 6235,
+      "sha256": "6e8bac822aeb2db224e13046b7cd91841433b30e66c5e2672f3309d9f6f97a68"
     },
     {
       "path": "tests/test_source.py",
