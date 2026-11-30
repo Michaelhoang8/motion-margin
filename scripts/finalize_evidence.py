@@ -44,6 +44,7 @@ def run():
     browser_studies = list((ROOT / "evidence/browser").glob("*study*.json*"))
     browser_studies.extend((ROOT / "evidence/native-guard").glob("browser-*-study.json"))
     browser_studies.extend((ROOT / "evidence/ci").glob("real-browser-workflow/study.json"))
+    browser_studies.extend((ROOT / "evidence/ci").glob("responsive-*/browser/study.json"))
     if (ROOT / "evidence/browser-study.json").exists():
         browser_studies.append(ROOT / "evidence/browser-study.json")
     for path in sorted(browser_studies):

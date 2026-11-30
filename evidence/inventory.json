@@ -258,6 +258,21 @@
       }
     },
     {
+      "path": "evidence/ci/responsive-46332331396/browser/study.json",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "scenario": "publisher",
+        "channels": 303,
+        "native_rows_reconciled": 7509249,
+        "shared_channels": 150,
+        "identical_can_value_bits": 2850045,
+        "method_identity": "13f40ea2762deb45a7fe5cf4cc95078a311f5070f8ca3d4c437b277b0f9b3c0c",
+        "scope": "Independent raw HDF decoding, publisher hashes, NumPy counts/ranges, exact shared value bits; no application imports",
+        "method_scope": "current checkout"
+      }
+    },
+    {
       "path": "evidence/native-guard/browser-postfix-study.json",
       "oracle": {
         "schema": 1,
@@ -273,7 +288,7 @@
       }
     }
   ],
-  "checked_local_links": 76,
+  "checked_local_links": 83,
   "files": [
     {
       "path": ".gitattributes",
@@ -302,8 +317,8 @@
     },
     {
       "path": "docs/CI.md",
-      "bytes": 2549,
-      "sha256": "6bbb9081dd5914ed6a1a379eb6ffe879f2c9ecc9fa014b1a4e41e0d87296decb"
+      "bytes": 3667,
+      "sha256": "c89739283a77497dd27d88f4b61cf475b231a9b1f8a16374203c3de5f497c0c8"
     },
     {
       "path": "docs/INTERVIEW.md",
@@ -594,6 +609,71 @@
       "path": "evidence/ci/rechecked/real-browser-workflow-study.json",
       "bytes": 408,
       "sha256": "b30da17b87dcfb23ac0097a54128ffdbcc4590bf1c5b65d54529622ef7f68161"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser/mobile.png",
+      "bytes": 204198,
+      "sha256": "2bacf5f913357d723648bf3b03b2584797ecf058dfd2f2f25a0b4d032731b30a"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser/oracle.json",
+      "bytes": 408,
+      "sha256": "b30da17b87dcfb23ac0097a54128ffdbcc4590bf1c5b65d54529622ef7f68161"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser/recording/e368a51e8c0d3c747b1b7adcd0eca12e.webm",
+      "bytes": 436447,
+      "sha256": "2af6a02e9f8bafd9d49cc810e640f33dd580cf57c7b83f47b24ea36f20758a6a"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser/recording.json",
+      "bytes": 1570,
+      "sha256": "a3843413a6b3260bae53aa2a7afa79774e35088bf8d61223178fa8c9edd963cb"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser/result.json",
+      "bytes": 800,
+      "sha256": "ff16d2e8f55b27623b66fcec3675ff7af546219874d0adfc8fb2c7b15d36072d"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser/review.png",
+      "bytes": 262793,
+      "sha256": "8d41283e2b73f318aae33910804cac31a4703ba5c236df8fc7662904aed45bfe"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser/server.log",
+      "bytes": 38,
+      "sha256": "ef711ba34d52bc9ba88fec111ab9e765e538b55e3bd8c77cc02fa1b231d0d23f"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser/source-clocks.png",
+      "bytes": 271667,
+      "sha256": "f83c14a715968e23234d4f0deb72ec75f80be9dca7780cebf20c290176e138ba"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser/study.json",
+      "bytes": 260133,
+      "sha256": "1c2189c15fd559fc421bd5dc8010b460090ece4b36ed7b1b6e264ec2a772fdb6"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser/workflow.mp4",
+      "bytes": 240002,
+      "sha256": "e15dc2a4046c2c926df1382b3595f05afa55345c6b3e41b7312698834a4cbc76"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/browser-study-rechecked.json",
+      "bytes": 408,
+      "sha256": "b30da17b87dcfb23ac0097a54128ffdbcc4590bf1c5b65d54529622ef7f68161"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/retention.json",
+      "bytes": 1349,
+      "sha256": "47d7573e87258c70fe165d87a6ffc720cbf19bba37ca16eff9435abfd492d30e"
+    },
+    {
+      "path": "evidence/ci/responsive-46332331396/run.json",
+      "bytes": 11160,
+      "sha256": "32c3526105fe14c385d4505d99627f0ba875d9ea9e9b14ba9003c6515935187a"
     },
     {
       "path": "evidence/ci/retention.json",
@@ -1002,8 +1082,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9133,
-      "sha256": "e9c878eba51835c8766ec828240662faa5054a4ae26b7db170e28f0d54441ce0"
+      "bytes": 9142,
+      "sha256": "9ce6a98714c7748c9e33077f3396f9428a1e45852a7fde8dedfccacacffa0751"
     },
     {
       "path": "requirements.txt",
@@ -1027,8 +1107,8 @@
     },
     {
       "path": "scripts/finalize_evidence.py",
-      "bytes": 5297,
-      "sha256": "c165ab61726e794aa1e0c22259a065654aeff4ef01146abe0df0d2bbf8afed08"
+      "bytes": 5388,
+      "sha256": "51d52a943125b049e10bfa34d005850776820d85cd92d9954fa49d674a8f10ea"
     },
     {
       "path": "scripts/qualify.py",

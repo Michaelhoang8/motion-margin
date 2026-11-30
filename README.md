@@ -18,7 +18,7 @@ The original clock's five distinct float32 values do **not** establish packet lo
 
 ## App in practice
 
-[Watch the actual automated browser workflow](evidence/ci/real-browser-workflow/workflow.mp4) · [Hosted Windows/Linux results and recording provenance](docs/CI.md)
+[Watch the actual automated browser workflow](evidence/ci/responsive-46332331396/browser/workflow.mp4) · [Hosted Windows/Linux results and recording provenance](docs/CI.md)
 
 These are actual browser captures of the working local app, using licensed recorded telemetry and explicitly labeled authored faults. [Capture manifest](docs/screenshots/manifest.json) records dimensions, exact hashes and UI source identities. [Browser session](evidence/browser-session.json), [native download](evidence/browser-study.json), [independent HDF oracle](evidence/browser-oracle.json) and [read-only SQLite reconciliation](evidence/browser-sqlite-check.json) bind the screenshots to real execution.
 
