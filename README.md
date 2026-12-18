@@ -127,12 +127,9 @@ Retained local evidence covers **33 new Python tests**, **6 unchanged legacy Nod
 
 ## Engineering context
 
-This rebuild is grounded in Geotab's official **Vehicle Systems Engineering** posting in Waterloo, Ontario, verified on November 29, 2026. It asks for 1–3 years of relevant experience and names vehicle data quality, analytical tools and embedded engineering skills. It is an in-office role reference, not an affiliation or claim of employer work. [Exact job source and mapping](docs/job-source.json).
-
 - [Source provenance, license and interpretation](docs/PROVENANCE.md)
 - [Architecture, lifecycle and limits](docs/ARCHITECTURE.md)
 - [Runbook and recovery](docs/RUNBOOK.md)
 - [Validation scope](docs/VALIDATION.md)
-- [Conversational interview guide](docs/INTERVIEW.md)
 
 Code is MIT licensed. Data use CC BY 4.0; locally bundled Chakra Petch and Overpass Mono use the SIL Open Font License. Their original notices and source hashes are retained.

@@ -33,7 +33,7 @@ The root reviewer completed actual local CUA interactions and retained 13 screen
 
 Hosted Windows/Linux native jobs and hosted browser execution are defined in [.github/workflows/test.yml](../.github/workflows/test.yml). A definition is not a passing result; actual run/commit metadata and a recording are retained after those jobs execute. No local Playwright run is claimed.
 
-Process-termination tests do not establish power-loss durability, kernel/filesystem reliability, CAN network timing, physical sensor health or hardware certification. Screenshots and automated recordings show application operation; they do not represent manual development history, an employer project or a live vehicle test.
+Process-termination tests do not establish power-loss durability, kernel/filesystem reliability, CAN network timing, physical sensor health or hardware certification. Screenshots and automated recordings show application operation; they do not represent manual development history or a live vehicle test.
 
 ## Native shutdown follow-up
 

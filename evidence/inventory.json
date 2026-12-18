@@ -321,16 +321,6 @@
       "sha256": "c89739283a77497dd27d88f4b61cf475b231a9b1f8a16374203c3de5f497c0c8"
     },
     {
-      "path": "docs/INTERVIEW.md",
-      "bytes": 5078,
-      "sha256": "483a561668000e2f2e89afe02900343ff741938dde71cadafdc552cf0f5819d4"
-    },
-    {
-      "path": "docs/job-source.json",
-      "bytes": 1905,
-      "sha256": "913b1c3f0dbca4d62a94ffa37fb786253b9a43fc76b0754e6c47d7d154a6ddf4"
-    },
-    {
       "path": "docs/NATIVE_GUARD_FIX.md",
       "bytes": 4215,
       "sha256": "5f54d5ef89194a0651d267881dc9d1613545b3629c71f45369667a150d93d9db"
