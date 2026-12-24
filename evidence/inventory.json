@@ -322,8 +322,8 @@
     },
     {
       "path": "docs/NATIVE_GUARD_FIX.md",
-      "bytes": 4215,
-      "sha256": "5f54d5ef89194a0651d267881dc9d1613545b3629c71f45369667a150d93d9db"
+      "bytes": 4210,
+      "sha256": "84f3b89c937ea8323ebccdc7a613b257f1c55cdbd24e6f5935682ed4fac8a1bb"
     },
     {
       "path": "docs/PROVENANCE.md",
@@ -367,8 +367,8 @@
     },
     {
       "path": "docs/screenshots/manifest.json",
-      "bytes": 17337,
-      "sha256": "a489208ea1ba44f87f76f4f255a3d903361a1d538593641d220fa7fc4e481e0a"
+      "bytes": 17316,
+      "sha256": "54a7d46f1b8b28ae7697259df35e80a9f90cfd06a6df62ae22625dcf1e459fbd"
     },
     {
       "path": "docs/screenshots/mobile-responsive.jpg",
@@ -432,8 +432,8 @@
     },
     {
       "path": "evidence/browser-session.json",
-      "bytes": 2086,
-      "sha256": "b5f17c66b40ddc2eb1a90fef98735eb37b3fcd3cf75c54b567fb2eb48fb62657"
+      "bytes": 2050,
+      "sha256": "45151cc15d4d677044ba5f434f836618e41facb71b5a81509f2c6069fc77cb78"
     },
     {
       "path": "evidence/browser-sqlite-check.json",
@@ -677,8 +677,8 @@
     },
     {
       "path": "evidence/frontend-followup.json",
-      "bytes": 877,
-      "sha256": "2ea71a5928e115545ab845d18e1840a2247bd08d729c1842f3413eb0bc943fb8"
+      "bytes": 876,
+      "sha256": "565e0875592e4ca44cec6d899fb4f923d8eec181eaa555a9b9a12bbe85911d1d"
     },
     {
       "path": "evidence/lifecycle-review.json",
@@ -722,8 +722,8 @@
     },
     {
       "path": "evidence/mobile-followup.json",
-      "bytes": 978,
-      "sha256": "53640750a981fbb4393eced0e57215174ef162368330a0fe584543965663c25a"
+      "bytes": 977,
+      "sha256": "7876be80336f1c4112c2fde47d6829c7c0562b9eaf07fbacd66c2f3885e3c781"
     },
     {
       "path": "evidence/mobile-geometry.json",
@@ -742,8 +742,8 @@
     },
     {
       "path": "evidence/native-guard/browser-postfix-oracle.json",
-      "bytes": 1856,
-      "sha256": "906e93d5342e58b1e6c216555fc031ae1e7394b7d854151bf727db5c511616b5"
+      "bytes": 1855,
+      "sha256": "0c6d35bfca6e05559d50eebde352dd23eb4803bf27101132875b40b7665335ae"
     },
     {
       "path": "evidence/native-guard/browser-postfix-study.json",
@@ -1112,8 +1112,8 @@
     },
     {
       "path": "scripts/verify_browser.py",
-      "bytes": 7095,
-      "sha256": "76f72761ef02b3b17ada95994e3fa39b5abe9176cffc4e78e3201a09537cd319"
+      "bytes": 7099,
+      "sha256": "018004784a838493acad93cced66614fa79586c7f55dc72d4485df908ee2c92c"
     },
     {
       "path": "scripts/verify_study.py",

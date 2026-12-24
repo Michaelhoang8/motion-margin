@@ -12,8 +12,8 @@
     }
   },
   "syntax_exit_code": 0,
-  "scope": "Display-only mobile tick density and single-column numeric values. Actual root CUA inspection at390x844 and1280x720; no console warnings/errors. Hosted geometry assertions added but not yet run at this edit. Analytical source/method unchanged.",
+  "scope": "Display-only mobile tick density and single-column numeric values. Actual browser inspection at390x844 and1280x720; no console warnings/errors. Hosted geometry assertions added but not yet run at this edit. Analytical source/method unchanged.",
   "browser_geometry": "mobile-geometry.json",
   "capture": "../docs/screenshots/mobile-responsive.jpg",
-  "test_harness_sha256": "76f72761ef02b3b17ada95994e3fa39b5abe9176cffc4e78e3201a09537cd319"
+  "test_harness_sha256": "018004784a838493acad93cced66614fa79586c7f55dc72d4485df908ee2c92c"
 }

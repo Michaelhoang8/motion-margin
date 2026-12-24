@@ -29,6 +29,6 @@ python scripts/verify_study.py evidence/browser-study.json --method-snapshot evi
 
 The current default verifier checks current source. The finalizer selects the preserved archive only for its exact recorded method identity; it does not turn source verification off. New Windows and Linux reports have their own method identities because their source and binary bindings differ.
 
-After the coordinated local restart, the root reviewer created one new publisher study through the actual UI and downloaded its native receipt. Study `6e73bb4e36d64e8da7f0eb0bcba6aa98` completed attempt 1 under the corrected Windows method. The [independent raw-HDF and exact SQLite reconciliation](../evidence/native-guard/browser-postfix-oracle.json) passed. Its new execution screenshot is additional evidence; the original thirteen screenshots are unchanged.
+After the coordinated local restart, the reviewer created one new publisher study through the actual UI and downloaded its native receipt. Study `6e73bb4e36d64e8da7f0eb0bcba6aa98` completed attempt 1 under the corrected Windows method. The [independent raw-HDF and exact SQLite reconciliation](../evidence/native-guard/browser-postfix-oracle.json) passed. Its new execution screenshot is additional evidence; the original thirteen screenshots are unchanged.
 
 Hosted follow-up is pending publication and execution. Local Docker validation is not a passing hosted run. These checks establish observed process-exit and transaction-recovery behavior, not power-loss durability or hardware certification.

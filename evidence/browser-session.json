@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "operator": "Root agent using the actual local browser UI through CUA",
+  "operator": "Local browser review",
   "started_at_utc": "2026-11-30T00:17:14Z",
   "origin": "http://127.0.0.1:8915",
   "study_id": "a95b739766be4dfa9b34e93031fcc36a",

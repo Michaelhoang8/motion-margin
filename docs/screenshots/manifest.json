@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "capture": "Actual local CUA browser screenshots captured by root reviewer; no rendered mockups or reconstructed states",
+  "capture": "Actual local browser screenshots captured; no rendered mockups or reconstructed states",
   "browser_session": "../../evidence/browser-session.json",
   "method_identity": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1",
   "visual_review": "Root inspected all captures; implementation owner independently inspected source, clocks, signal, nonfinite, mobile and legacy images. No severe layout issue found. Follow-up mobile-responsive.jpg independently reviewed by root after mobile spacing correction; older captures retain their original source hashes.",

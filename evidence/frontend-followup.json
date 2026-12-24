@@ -11,6 +11,6 @@
     "web/app.js"
   ],
   "syntax_exit_code": 0,
-  "scope": "Targeted syntax check following a display-only tick anchoring fix. Root CUA recapture and hosted geometry checks are separately attributed; full native suite was not rerun for this display-only change.",
+  "scope": "Targeted syntax check following a display-only tick anchoring fix. Browser recapture and hosted geometry checks are separately attributed; full native suite was not rerun for this display-only change.",
   "method_identity_unchanged": "dc37dc417474c6640cc8be1ce6e9ab0cfcb8c548c834761d14439b3d89fac7e1"
 }
