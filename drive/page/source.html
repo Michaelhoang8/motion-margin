@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How fast are we going?</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2");font-weight:700}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:100 900}
+:root{--red:#bf1420;--deep:#8d0b15;--ink:#1c1413;--dial:#fffaf0;--sky:#a9def5;--chrome:linear-gradient(#fff,#b9c2c9 45%,#7d878f 55%,#dfe5e9)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--red);color:#fff;font:500 1.12rem/1.42 Text,sans-serif}
+h1,h2{font-family:Show,serif;font-weight:700;margin:0;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,6.2rem)}
+h2{font-size:clamp(1.6rem,2.7vw,2.4rem)}
+p{margin:0;max-width:66ch}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:4px solid #ffe14d;outline-offset:2px}
+.in{max-width:1400px;margin:auto;padding:0 clamp(14px,3.6vw,48px)}
+header{padding-top:clamp(22px,3.4vw,42px)!important;padding-bottom:24px!important;display:grid;gap:12px}
+header p{font-size:1.3rem}
+.glass{border-top:12px solid;border-image:var(--chrome) 1;background:var(--sky)}
+.glass canvas{display:block;width:100%;height:clamp(210px,30vw,400px)}
+.strip{height:14px;background:var(--chrome)}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,390px) minmax(0,1fr);gap:clamp(18px,3vw,46px);padding-top:26px;align-items:center}
+.main svg{display:block;width:100%}
+.rules{display:grid;gap:9px}
+.rules h2{margin-bottom:4px}
+.rules button{text-align:left;border:0;background:var(--deep);border-radius:9px;padding:10px 15px;font-weight:700;line-height:1.25}
+.rules button[aria-pressed=true]{background:var(--dial);color:var(--ink)}
+.rules p{min-height:4.3em}
+.map{display:grid;gap:12px}
+.map canvas{width:100%;aspect-ratio:1.45;background:var(--dial);border-radius:6px}
+#lamp{border-radius:9px;padding:12px 15px;background:var(--deep);font-weight:650;line-height:1.3;min-height:5.2em}
+#lamp.on{background:#ffd23e;color:var(--ink)}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding-top:26px}
+.six>div{display:grid;gap:7px;justify-items:center;text-align:center;align-content:start}
+.six svg{width:100%;max-width:170px}
+.six b{font-weight:750;line-height:1.15}
+.six select{width:100%;border:0;border-radius:8px;background:#fff;color:var(--ink);padding:8px 6px;font-weight:650;min-width:0}
+.six .bad select{background:#ffd23e}
+.quick{display:flex;flex-wrap:wrap;gap:10px;padding-top:18px;align-items:center}
+.quick button,.play button{border:0;border-radius:9px;background:var(--dial);color:var(--ink);padding:10px 16px;font-weight:700}
+.trip{background:var(--dial);color:var(--ink);margin-top:32px;padding:26px 0 30px}
+.trip .in{display:grid;gap:14px}
+.play{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.play button{background:var(--red);color:#fff;min-width:104px}
+.play output{font-weight:750;font-variant-numeric:tabular-nums}
+#chart{display:block;width:100%;height:230px;touch-action:none;cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:650}
+.key i{display:inline-block;width:30px;height:6px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.race{display:grid;gap:9px;margin-top:8px}
+.race button{border:0;background:none;padding:4px 0;display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:center;text-align:left;font-weight:650}
+.race span{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.race i{height:24px;background:var(--red);min-width:3px;border-radius:3px}
+.race [aria-pressed=true]{font-weight:850}
+.after{padding-top:36px;padding-bottom:56px;display:grid;grid-template-columns:1fr 1fr;gap:26px 54px;align-items:start}
+.after>div{display:grid;gap:12px}
+summary{cursor:pointer;font-weight:800}
+.after ul{padding-left:21px;margin:9px 0 0;display:grid;gap:7px}
+a{color:#fff}
+@media(max-width:1000px){.dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.main{grid-column:1/-1;max-width:400px;justify-self:center;width:100%;order:-1}.six{grid-template-columns:repeat(3,minmax(0,1fr))}.after{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.dash{grid-template-columns:minmax(0,1fr)}.six{grid-template-columns:repeat(2,minmax(0,1fr))}.race button{grid-template-columns:minmax(0,1fr);gap:3px}}
+</style>
+<header class="in"><h1>How fast are we going?</h1>
+<p>This is a real drive, 20 minutes long. The car had six ways to know its own speed. Break some of them, then choose how it should decide what to tell the driver.</p></header>
+<div class="glass"><canvas id="road" role="img" aria-label="The road ahead, moving at the car’s real speed and bending with its real turns"></canvas></div><div class="strip"></div>
+<main>
+<div class="in"><div class="dash"><section class="rules" id="rules"></section><div class="main" id="main"></div>
+<section class="map"><canvas id="map" role="img" aria-label="The shape of the drive, with a dot for the car"></canvas><div id="lamp" aria-live="polite"></div></section></div>
+<div class="six" id="six"></div>
+<div class="quick"><button id="cable">Cut the wheel cable</button><button id="fix">Fix everything</button><span>Whatever you break stays broken from this moment on.</span></div></div>
+<section class="trip"><div class="in"><h2>The whole drive</h2>
+<div class="play"><button id="go">Play</button><label>Speed <select id="fast"><option value="1">Real time</option><option value="5" selected>5 times faster</option><option value="20">20 times faster</option></select></label><button id="tunnel">Go to where the GPS died</button><output id="clock"></output></div>
+<canvas id="chart" role="slider" tabindex="0" aria-label="Where we are in the drive" aria-valuemin="0"></canvas>
+<div class="key"><span><i style="background:#1c1413"></i>How fast it really was</span><span><i style="background:#e8372b"></i>What the driver was told</span><span><i style="background:#ffd23e;height:16px"></i>Wrong by more than 5 km/h</span></div>
+<h2>How long each rule was wrong</h2><div class="race" id="race"></div></div></section>
+<section class="after in"><div><h2>Backups that break together</h2><p>Taking the middle of six looks like the safest choice, and most of the time it is. Then somebody cuts one cable, and three readings go to zero together. Now the wrong ones are half the vote.</p>
+<p>That’s the catch with backups. Two of them only count as two if they can’t break together.</p></div>
+<div><details open><summary>Good to know</summary><ul>
+<li>The drive is real, and so is the GPS trouble. It read zero for 53 seconds while the car was moving, and the motion sensor drifted off without it. Nobody broke those.</li>
+<li>Everything you break is pretend, laid over the real readings.</li>
+<li>“How fast it really was” means the car’s own speedometer, before you touched anything. So trusting it looks perfect until you break it.</li>
+<li>The recording doesn’t say which gear the car was in. The engine’s turns and the speed line up in five neat groups, so the gear is worked out from that.</li>
+<li>The scenery is made up. The bends and the speed aren’t.</li></ul></details>
+<p>Recording: Christian Kaiser, Alexander Stocker and Andreas Festl, <a href="https://zenodo.org/records/2661316">Vehicle CAN bus data with GPS</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></div></section>
+</main>
+<script>
+const PACKED="@@DATA@@";
+@@CODE@@
+</script>
+</html>

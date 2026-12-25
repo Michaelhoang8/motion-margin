@@ -9,7 +9,7 @@ const escape = (value) =>
   );
 const number = (value, places = 6) =>
   value === null || value === undefined
-    ? "nonfinite"
+    ? "not a number"
     : Number(value).toLocaleString("en-CA", { maximumFractionDigits: places });
 const state = {
   source: null,
@@ -27,38 +27,40 @@ const state = {
   sampleRevision: 0,
   listRevision: 0,
 };
+const STATES = { queued: "Waiting", running: "Working", completed: "Done", cancelled: "Stopped", failed: "Didn’t finish" };
+const NOTES = { investigate: "Look into it", explained: "I know why", excluded: "Don’t use it" };
 const issueNames = {
   clock_repeat: [
-    "Repeated clock",
-    "Adjacent finite clock values are numerically equal. This is an export observation, not a count of lost CAN packets.",
+    "The clock stood still",
+    "Two readings in a row have the same time. It’s about how the file was saved. It doesn’t mean readings were lost.",
   ],
   clock_regression: [
     "Clock moved backwards",
-    "The source clock decreased between adjacent retained rows.",
+    "One reading is timed before the reading ahead of it.",
   ],
   clock_gap: [
-    "Elapsed-clock gap",
-    "A forward step exceeds 75 ms on a revised float32 elapsed clock. Unqualified raw clocks are excluded from this rule.",
+    "The clock skipped",
+    "More than 75 thousandths of a second passed between two readings. It should be 50.",
   ],
   nonfinite_value: [
-    "Nonfinite value",
-    "The numeric field contains NaN or infinity.",
+    "Not a number",
+    "The reading is blank or endless.",
   ],
   nonfinite_clock: [
-    "Nonfinite clock",
-    "The clock field contains NaN or infinity.",
+    "The time isn’t a number",
+    "The clock is blank or endless.",
   ],
   ordinal_repeat: [
-    "Repeated derived row",
-    "The derived tape repeats a source ordinal. This is not a vehicle counter.",
+    "The same reading twice",
+    "One reading shows up two times in a row.",
   ],
   ordinal_regression: [
-    "Derived rows reordered",
-    "The derived source ordinal moved backwards.",
+    "Out of order",
+    "A later reading comes before an earlier one.",
   ],
   ordinal_gap: [
-    "Derived row gap",
-    "Adjacent derived source ordinals skip one or more original rows.",
+    "A reading is missing",
+    "At least one reading was skipped.",
   ],
 };
 
@@ -92,7 +94,7 @@ function native(variant) {
   );
 }
 function title(variant) {
-  return variant === "original" ? "Original release" : "With-GPS release";
+  return variant === "original" ? "First copy" : "Second copy";
 }
 function query(variant) {
   return new URLSearchParams({
@@ -111,7 +113,7 @@ async function listStudies(autoSelect = false) {
   $("#study-list").innerHTML = studies
     .map(
       (study) =>
-        `<button class="study-item ${state.study?.id === study.id ? "active" : ""}" data-study="${study.id}"><strong>${escape(study.title)}</strong><small>${escape(study.state)} · ${study.scenario === "publisher" ? "publisher bytes" : "authored faults"}</small></button>`,
+        `<button class="study-item ${state.study?.id === study.id ? "active" : ""}" data-study="${study.id}"><strong>${escape(study.title)}</strong><small>${STATES[study.state] || escape(study.state)}, ${study.scenario === "publisher" ? "as saved" : "broken on purpose"}</small></button>`,
     )
     .join("");
   if (
@@ -149,7 +151,7 @@ async function selectStudy(id) {
 function renderStudy() {
   const study = state.study;
   $("#study-title").textContent = study.title;
-  $("#study-state").textContent = study.state;
+  $("#study-state").textContent = STATES[study.state] || study.state;
   $("#study-state").classList.toggle(
     "busy",
     ["queued", "running"].includes(study.state),
@@ -162,7 +164,7 @@ function renderStudy() {
   $("#empty").hidden = study.state === "completed";
   if (study.state !== "completed") {
     $("#empty").innerHTML =
-      `<p>${study.state === "running" ? "The owned C++ worker is scanning both publisher exports. Results publish together when the analysis completes." : study.state === "queued" ? "Analysis queued for the local worker." : escape(study.error || "Analysis ended without publishing a result.")}</p><p>Attempt ${study.attempt} · no partial report is exposed.</p>`;
+      `<p>${study.state === "running" ? "Reading both copies. Everything shows up at once when it’s done." : study.state === "queued" ? "Waiting its turn." : escape(study.error || "It stopped before it finished.")}</p><p>Try number ${study.attempt}. You won’t see half a result.</p>`;
   }
   $("#execution-history").innerHTML = study.events
     .map(
@@ -171,12 +173,12 @@ function renderStudy() {
     )
     .join("");
   $("#method-label").textContent = study.report
-    ? `${study.report.method_identity.slice(0, 12)} · attempt ${study.attempt}`
+    ? `Try number ${study.attempt}`
     : "";
   if (study.report) {
     if (study.scenario === "authored-faults")
       notice(
-        "Authored fault exercise: revised VehicleSpeed only. Source HDF files are unchanged.",
+        "The speed in the second copy was broken on purpose. The original files haven’t changed.",
       );
     renderReview();
   }
@@ -215,13 +217,13 @@ async function loadChannel() {
   $("#reading-unit").textContent =
     (channelMeta("revised") || channelMeta("original")).attrs.Unit?.join(
       ", ",
-    ) || "source units";
+    ) || "";
   const comparison = state.study.report.comparison.find(
     (item) => item.channel === state.channel,
   );
   $("#value-match").textContent = comparison
-    ? `${number(comparison.same_value_bits, 0)} / ${number(comparison.rows, 0)} source value bit patterns match across releases.${state.study.scenario === "authored-faults" && state.channel === "CAN/VehicleSpeed" ? " The displayed revised tape includes authored faults." : ""}`
-    : "Added in the with-GPS release. No original counterpart.";
+    ? `${number(comparison.same_value_bits, 0)} of ${number(comparison.rows, 0)} readings are exactly the same in both copies.${state.study.scenario === "authored-faults" && state.channel === "CAN/VehicleSpeed" ? " The second copy shown here was broken on purpose." : ""}`
+    : "Only the second copy has this.";
   const available = ["original", "revised"].filter(channelMeta);
   const results = await Promise.all(
     available.map(async (variant) => [
@@ -276,7 +278,7 @@ function renderTrace() {
     const row = state.start + ((state.end - state.start - 1) * i) / count;
     const px = x(row);
     const anchor = i === 0 ? "start" : i === count ? "end" : "middle";
-    elements += `<path d="M${px},14V${height - 35}" stroke="#28373d" stroke-width="1"/><text class="x-tick" x="${px}" y="${height - 12}" text-anchor="${anchor}">${number(row / 20, 1)}</text>`;
+    elements += `<path d="M${px},14V${height - 35}" stroke="#d8cbb4" stroke-width="1"/><text class="x-tick" x="${px}" y="${height - 12}" text-anchor="${anchor}">${number(row / 20, 1)}</text>`;
   }
   variants.forEach((variant, index) => {
     const points = state.plots[variant].points;
@@ -304,11 +306,11 @@ function renderTrace() {
       for (let tick = 0; tick < 3; tick++) {
         const value = minimum + ((maximum - minimum) * tick) / 2;
         const py = y(value);
-        elements += `<path d="M${left},${py}H${right}" stroke="#2b3a41" stroke-dasharray="2 5"/><text x="${left - 10}" y="${py + 4}" text-anchor="end">${number(value, state.mode === "clock" && variant === "original" ? 5 : 2)}</text>`;
+        elements += `<path d="M${left},${py}H${right}" stroke="#c9bba4" stroke-dasharray="2 5"/><text x="${left - 10}" y="${py + 4}" text-anchor="end">${number(value, state.mode === "clock" && variant === "original" ? 5 : 2)}</text>`;
       }
     }
     if (state.mode === "clock")
-      elements += `<text x="${left}" y="${top - 10}" fill="${variant === "original" ? "#efbb7b" : "#6cddd2"}">${variant === "original" ? "Original · raw units" : "With GPS · source clock"}</text>`;
+      elements += `<text x="${left}" y="${top - 10}" fill="${variant === "original" ? "#1c5f9c" : "#bf1420"}">${variant === "original" ? "First copy’s clock" : "Second copy’s clock"}</text>`;
     let drawing = "";
     let started = false;
     for (const point of points) {
@@ -319,11 +321,11 @@ function renderTrace() {
       drawing += `${started ? "L" : "M"}${x(point[0]).toFixed(2)},${y(point[field]).toFixed(2)}`;
       started = true;
     }
-    elements += `<path d="${drawing}" fill="none" stroke="${variant === "original" ? "#efbb7b" : "#6cddd2"}" stroke-width="${variant === "original" ? 3 : 1.5}" ${variant === "original" && state.mode === "signal" ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`;
+    elements += `<path d="${drawing}" fill="none" stroke="${variant === "original" ? "#1c5f9c" : "#bf1420"}" stroke-width="${variant === "original" ? 3 : 1.5}" ${variant === "original" && state.mode === "signal" ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`;
   });
   if (state.row >= state.start && state.row < state.end) {
     const px = x(state.row);
-    elements += `<path d="M${px},10V${height - 35}" stroke="#e7f0f2" stroke-width="1"/><circle cx="${px}" cy="11" r="3" fill="#e7f0f2"/>`;
+    elements += `<path d="M${px},10V${height - 35}" stroke="#1c1413" stroke-width="1"/><circle cx="${px}" cy="11" r="3" fill="#1c1413"/>`;
   }
   svg.innerHTML = elements;
   svg.setAttribute(
@@ -332,10 +334,10 @@ function renderTrace() {
   );
   $("#trace-description").textContent =
     state.mode === "clock"
-      ? "Independent vertical scales. Original numeric units remain unqualified; no absolute timestamp or timezone is inferred."
-      : "Envelope retains first, last, minimum and maximum per bucket. Select a sample for its exact stored bits.";
+      ? "The first copy rounded its clock so hard that only five different times are left. The second copy fixed it."
+      : "Click the line to see one reading up close.";
   $("#range-label").textContent =
-    `${number(state.start / 20, 1)}–${number((state.end - 1) / 20, 1)} nominal s`;
+    `${number(state.start / 20, 1)}–${number((state.end - 1) / 20, 1)} seconds`;
 }
 
 async function inspectRow(row) {
@@ -368,19 +370,19 @@ async function inspectRow(row) {
 
 function bits(value) {
   const exponent = value.width === 4 ? 8 : 11;
-  return `<div class="bits" aria-label="IEEE ${value.width * 8}-bit representation">${[...value.binary].map((bit, index) => `<span class="bit ${index === 0 ? "sign" : index <= exponent ? "exponent" : "fraction"} ${bit === "1" ? "one" : ""}">${bit}</span>`).join("")}</div><div class="bit-key"><span>Sign</span><span>Exponent</span><span>Fraction · ${value.width === 8 ? "two rows of 32 bits" : "one row of 32 bits"}</span></div>`;
+  return `<div class="bits" aria-label="IEEE ${value.width * 8}-bit representation">${[...value.binary].map((bit, index) => `<span class="bit ${index === 0 ? "sign" : index <= exponent ? "exponent" : "fraction"} ${bit === "1" ? "one" : ""}">${bit}</span>`).join("")}</div><div class="bit-key"><span>Sign</span><span>Exponent</span><span>Fraction</span></div>`;
 }
 function renderSample() {
   const latest = state.samples.revised || state.samples.original;
   $("#reading-value").textContent = number(latest.value.value, 3);
   $("#sample-position").textContent =
-    `row ${state.row} · ${number(state.row / 20, 2)} nominal s`;
+    `Reading ${state.row}, at ${number(state.row / 20, 2)} seconds`;
   $("#raw-sample").innerHTML = ["original", "revised"]
     .map((variant) => {
       const item = state.samples[variant];
       if (!item)
-        return `<div class="sample-release"><h3>${title(variant)}</h3><p>Channel not present in this release.</p></div>`;
-      return `<div class="sample-release ${variant}"><h3>${title(variant)}</h3><dl><dt>Value · float${item.value.width * 8}</dt><dd>${escape(item.value.value === null ? "nonfinite" : String(item.value.value))}</dd></dl>${bits(item.value)}<div class="sample-numbers"><dl><dt>Value hex word</dt><dd>0x${item.value.bits}</dd><dt>Next representable spacing</dt><dd>${escape(String(item.value.next_float_spacing))}</dd></dl><dl><dt>Raw clock</dt><dd>${escape(item.clock?.value === null ? "nonfinite" : String(item.clock?.value))}</dd><dt>Clock hex word</dt><dd>0x${item.clock?.bits}</dd></dl></div><dl><dt>Source ordinal · clock spacing</dt><dd>${item.source_ordinal} · ${escape(String(item.clock?.next_float_spacing))} raw units</dd></dl></div>`;
+        return `<div class="sample-release"><h3>${title(variant)}</h3><p>This copy doesn’t have it.</p></div>`;
+      return `<div class="sample-release ${variant}"><h3>${title(variant)}</h3><dl><dt>Reading</dt><dd>${escape(item.value.value === null ? "not a number" : String(item.value.value))}</dd></dl>${bits(item.value)}<div class="sample-numbers"><dl><dt>Reading in hex</dt><dd>0x${item.value.bits}</dd><dt>Smallest step it can take</dt><dd>${escape(String(item.value.next_float_spacing))}</dd></dl><dl><dt>Clock</dt><dd>${escape(item.clock?.value === null ? "not a number" : String(item.clock?.value))}</dd><dt>Clock in hex</dt><dd>0x${item.clock?.bits}</dd></dl></div><dl><dt>Smallest step the clock can take</dt><dd>${escape(String(item.clock?.next_float_spacing))}</dd></dl></div>`;
     })
     .join("");
 }
@@ -388,7 +390,7 @@ function renderSample() {
 function renderMetadata() {
   const meta = channelMeta("revised") || channelMeta("original");
   $("#field-metadata").innerHTML =
-    `<div class="interpretation">${escape(state.source.profile.metadata_conflict)} The plotting axis uses nominal sample position ÷ 20. Raw GPS unit tokens are preserved without coordinate conversion.</div><dl>${Object.entries(
+    `<div class="interpretation">${escape(state.source.profile.metadata_conflict)}</div><dl>${Object.entries(
       meta.attrs,
     )
       .map(
@@ -401,21 +403,21 @@ function renderFindings() {
   const variant = $("#finding-release").value;
   const result = native(variant);
   if (!result) {
-    $("#findings").innerHTML = "<p>Channel not present in this release.</p>";
+    $("#findings").innerHTML = "<p>This copy doesn’t have it.</p>";
     return;
   }
   const issues = Object.entries(result.issues).filter(
     ([, item]) => item.count > 0,
   );
   $("#findings").innerHTML =
-    `<p class="range-note">${number(result.distinct_finite_clock_bits, 0)} distinct finite clock bit patterns across ${number(result.rows, 0)} rows. ${number(result.equal_value_edges, 0)} adjacent unchanged value pairs; these are not automatically classified as a sensor fault.</p>${issues.length ? `<div class="table-wrap"><table><thead><tr><th>Observation</th><th>Affected rows</th><th>Inclusive row intervals</th></tr></thead><tbody>${issues.map(([key, item]) => `<tr><td>${issueNames[key][0]}<p class="finding-explanation">${issueNames[key][1]}</p></td><td class="count">${number(item.count, 0)}</td><td class="range-list">${item.ranges.map(([a, b]) => `<button class="range-button" data-start="${a}" data-end="${b}">${a}–${b}</button>`).join("")}<p class="range-note">${item.total_ranges} total intervals${item.total_ranges > 32 ? "; first 32 shown" : ""}</p></td></tr>`).join("")}</tbody></table></div>` : "<p>No rule violations in this signal’s retained tape. This does not establish physical sensor correctness.</p>"}`;
+    `<p class="range-note">${number(result.distinct_finite_clock_bits, 0)} different times across ${number(result.rows, 0)} readings. ${number(result.equal_value_edges, 0)} readings match the one before, which is normal when the car is stopped.</p>${issues.length ? `<div class="table-wrap"><table><thead><tr><th>What</th><th>How many</th><th>Where (click to look)</th></tr></thead><tbody>${issues.map(([key, item]) => `<tr><td>${issueNames[key][0]}<p class="finding-explanation">${issueNames[key][1]}</p></td><td class="count">${number(item.count, 0)}</td><td class="range-list">${item.ranges.map(([a, b]) => `<button class="range-button" data-start="${a}" data-end="${b}">${a}–${b}</button>`).join("")}<p class="range-note">${item.total_ranges} places${item.total_ranges > 32 ? ", first 32 shown" : ""}</p></td></tr>`).join("")}</tbody></table></div>` : "<p>Nothing odd here. That doesn’t prove the sensor was right.</p>"}`;
 }
 function renderReview() {
   if (!state.study?.report) return;
   const name = `${$("#review-release").value}:${state.channel}`;
   const reviews = state.study.reviews.filter((item) => item.channel === name);
   $("#review-version").textContent =
-    `Expected revision ${reviews.at(-1)?.revision || 0} · ${state.study.report_sha256.slice(0, 12)}`;
+    reviews.length ? `Version ${reviews.at(-1).revision}` : "";
   $("#review-form button[type=submit]").disabled = !native(
     $("#review-release").value,
   );
@@ -425,10 +427,10 @@ function renderReview() {
       .reverse()
       .map(
         (item) =>
-          `<div class="review-entry"><p><strong>${escape(item.status)}</strong> · revision ${item.revision}</p><p>${escape(item.note)}</p><small>${escape(item.at)} · report ${item.report_sha256.slice(0, 12)}</small></div>`,
+          `<div class="review-entry"><p><strong>${NOTES[item.status] || escape(item.status)}</strong>, version ${item.revision}</p><p>${escape(item.note)}</p><small>${escape(item.at.slice(0, 16).replace("T", " "))} UTC</small></div>`,
       )
       .join("") ||
-    "<p class=range-note>No review recorded for this signal and release.</p>";
+    "<p class=range-note>No notes yet.</p>";
 }
 function panel(name) {
   state.panel = name;
@@ -447,7 +449,7 @@ function panel(name) {
 function showSource() {
   const source = state.source;
   $("#source-content").innerHTML =
-    `<p>${escape(source.manifest.attribution)}</p><div class="interpretation">${escape(source.profile.metadata_conflict)}</div>${source.manifest.files.map((file) => `<h3>${title(file.release)} · Zenodo ${file.record_id}</h3><p><a href="https://zenodo.org/records/${file.record_id}" target="_blank" rel="noreferrer">Publisher record</a> · ${number(file.original_bytes, 0)} original bytes</p><code>${file.original_sha256}</code>`).join("")}<h3>What is observed</h3><ul><li>115 shared CAN signal value arrays are bit-identical across the two frozen releases.</li><li>Representative original float32 clocks contain five distinct values; the revised elapsed clock contains 24,783.</li><li>The publisher calls the revised release “with GPS.” The clock difference is independently observed here.</li><li>New Math GPS fields retain the publisher’s apostrophe unit. No degree conversion or map is inferred.</li></ul><h3>Limits</h3><ul>${source.manifest.limits.map((item) => `<li>${escape(item)}</li>`).join("")}</ul><p>Analysis profile: ${escape(source.profile.id)}<br />Source manifest: <code>${source.source_identity}</code></p>`;
+    `<p>${escape(source.manifest.attribution)}</p><div class="interpretation">${escape(source.profile.metadata_conflict)}</div>${source.manifest.files.map((file) => `<h3>${title(file.release)} (Zenodo ${file.record_id})</h3><p><a href="https://zenodo.org/records/${file.record_id}" target="_blank" rel="noreferrer">Where it came from</a>, ${number(file.original_bytes, 0)} bytes</p><code>${file.original_sha256}</code>`).join("")}<h3>What we found</h3><ul><li>All 115 car signals are exactly the same in both copies.</li><li>The first copy’s clock has only five different times in it. The second has 24,783.</li><li>The publisher only says the second copy adds GPS. The better clock isn’t mentioned.</li><li>The GPS positions are kept in the publisher’s own units.</li></ul><h3>Good to know</h3><ul>${source.manifest.limits.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>`;
   $("#source-dialog").showModal();
 }
 
@@ -580,13 +582,13 @@ $("#review-form").addEventListener("submit", async (event) => {
     if (study === state.study.id) {
       state.study = current;
       renderReview();
-      notice("Review saved against the immutable report.");
+      notice("Saved.");
     }
   } catch (error) {
     if (study === state.study.id)
       notice(
         error.message +
-          " Your note is preserved. Reload the study to obtain the latest review revision.",
+          " Your words are still here. Click the checkup again to get the newest note.",
       );
   } finally {
     button.disabled = false;

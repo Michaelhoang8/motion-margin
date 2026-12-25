@@ -268,5 +268,5 @@ def execute(output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, default=ROOT / "evidence/qualification")
+    parser.add_argument("--output", type=Path, default=ROOT / ".runtime/qualification")
     execute(parser.parse_args().output)

@@ -25,7 +25,7 @@ def main():
             study = store.create(
                 {
                     "request_key": uuid.uuid4().hex,
-                    "title": "Publisher comparison"
+                    "title": "Do the two copies match?"
                     if args.analyze == "publisher"
                     else "Authored fault exercise",
                     "scenario": args.analyze,

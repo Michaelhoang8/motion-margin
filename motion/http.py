@@ -11,6 +11,11 @@ import numpy as np
 from .contract import Conflict, Rejected, decode, fields
 from .source import ROOT, canonical, records, sample
 
+DRIVE = "/drive/"
+SAME_ORIGIN = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+# The drive is one closed file: its own script and fonts, and no way to talk to anything.
+ONE_FILE = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; frame-ancestors 'none'"
+
 
 class Service:
     def __init__(self, store, engine):
@@ -24,6 +29,9 @@ class Service:
             ("core.js", "text/javascript"),
         ):
             self.assets["/legacy/" + name] = (ROOT / "legacy" / name, content)
+        self.assets[DRIVE] = (ROOT / "drive/index.html", "text/html")
+        for font in ("OleoScript.woff2", "Saira.woff2"):
+            self.assets["/fonts/" + font] = (ROOT / "drive/page" / font, "font/woff2")
         for file in (ROOT / "web").rglob("*"):
             if file.is_file() and file.suffix in (".css", ".js", ".ttf", ".woff2"):
                 self.assets["/" + file.relative_to(ROOT / "web").as_posix()] = (
@@ -157,7 +165,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+            ONE_FILE if self.path.split("?")[0] == DRIVE else SAME_ORIGIN,
         )
         if attachment:
             self.send_header(

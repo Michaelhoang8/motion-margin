@@ -8,8 +8,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 ASSETS = {'/': ('index.html', 'text/html'), '/style.css': ('style.css', 'text/css'),
           '/app.js': ('app.js', 'text/javascript'), '/core.js': ('core.js', 'text/javascript')}
-ASSETS['/fonts/ChakraPetch-Regular.ttf'] = ('../web/fonts/ChakraPetch-Regular.ttf', 'font/ttf')
-ASSETS['/fonts/OverpassMono.ttf'] = ('../web/fonts/OverpassMono.ttf', 'font/ttf')
+ASSETS['/fonts/OleoScript.woff2'] = ('../drive/page/OleoScript.woff2', 'font/woff2')
+ASSETS['/fonts/Saira.woff2'] = ('../drive/page/Saira.woff2', 'font/woff2')
 
 
 class Handler(BaseHTTPRequestHandler):

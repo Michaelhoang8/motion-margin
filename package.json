@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test legacy/tests/*.test.js",
+    "test": "node --test legacy/tests/*.test.js drive/decide.test.js",
     "check": "node --check web/app.js"
   }
 }

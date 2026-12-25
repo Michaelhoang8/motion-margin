@@ -34,4 +34,4 @@ Native binary/source mismatches require rebuilding with `scripts/build_native.py
 
 ## Legacy numerical app
 
-The original Kalman/RTS app is available at `/legacy/` on the main service. It uses authored model examples, not the recorded HDF drive. Its retained historical screenshots and SVG exports describe the earlier implementation. The legacy algorithm is not silently applied to the real telemetry, and no physical vehicle truth is inferred from its synthetic examples.
+The original Kalman/RTS app is available at `/legacy/` on the main service. It uses authored model examples, not the recorded HDF drive. The legacy algorithm is not silently applied to the real telemetry, and no physical vehicle truth is inferred from its synthetic examples.

@@ -1,4 +1,4 @@
-name: Native diagnostics and recovery
+name: Checks
 on: [push, pull_request]
 permissions:
   contents: read

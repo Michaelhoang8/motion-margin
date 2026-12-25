@@ -40,6 +40,6 @@ These alterations are authored test fixtures, not observed vehicle faults. Nativ
 ## Software and fonts
 
 - Python dependencies are pinned in [requirements.txt](../requirements.txt): h5py 3.15.1 and NumPy 2.3.5. Their respective BSD licenses apply.
-- The native scanner is project-owned C++17. The local build reused a previously verified official LLVM-MinGW 20261117 toolchain; the actual compiler version and flags are retained in qualification evidence. The optional [Windows fetch script](../scripts/fetch_windows_toolchain.py) verifies the pinned official release archive before extraction. LLVM uses Apache 2.0 with LLVM exceptions; no compiler binary is committed.
-- **Chakra Petch** and **Overpass Mono** are bundled from a pinned [Google Fonts](https://github.com/google/fonts) commit. [Font manifest](../web/fonts/manifest.json) includes exact official file URLs and SHA-256 hashes; both SIL Open Font License files are retained. Fonts load locally without a third-party request.
+- The native scanner is project-owned C++17. The local build reused a previously verified official LLVM-MinGW 20261117 toolchain; The optional [Windows fetch script](../scripts/fetch_windows_toolchain.py) verifies the pinned official release archive before extraction. LLVM uses Apache 2.0 with LLVM exceptions; no compiler binary is committed.
+- **Oleo Script** and **Saira** come from [Fontsource](https://fontsource.org). Their licences are beside them in `drive/page/`.
 - Code is MIT licensed. No proprietary code, confidential data, real-time vehicle connection or paid service is used.

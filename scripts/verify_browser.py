@@ -52,38 +52,38 @@ try:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(base)
-        page.get_by_role("button", name="New study", exact=True).click()
-        dialog = page.get_by_role("dialog", name="New analysis", exact=True)
+        page.get_by_role("button", name="New", exact=True).click()
+        dialog = page.get_by_role("dialog", name="New checkup", exact=True)
         expect(dialog).to_be_visible()
-        dialog.get_by_label("Study name", exact=True).fill(
+        dialog.get_by_label("Call it", exact=True).fill(
             "Hosted / publisher revision review"
         )
-        dialog.get_by_role("button", name="Run analysis", exact=True).click()
-        expect(page.locator("#study-state")).to_have_text("completed", timeout=60000)
-        expect(page.locator("#raw-sample")).to_contain_text("Original release")
+        dialog.get_by_role("button", name="Start", exact=True).click()
+        expect(page.locator("#study-state")).to_have_text("Done", timeout=60000)
+        expect(page.locator("#raw-sample")).to_contain_text("First copy")
         page.evaluate("document.fonts.ready")
         bit_rows = page.locator(".sample-release .bits").first.evaluate(
             "e=>new Set([...e.children].map(x=>x.getBoundingClientRect().top)).size"
         )
         assert bit_rows == 1
-        page.get_by_role("button", name="Source clocks", exact=True).click()
+        page.get_by_role("button", name="The clocks", exact=True).click()
         page.screenshot(path=str(OUT / "source-clocks.png"), full_page=True)
         clipped = page.locator("#trace").evaluate(
             "svg=>[...svg.querySelectorAll('text')].some(t=>t.getBBox().x<0)"
         )
         assert not clipped
-        page.get_by_role("button", name="Quality findings", exact=True).click()
+        page.get_by_role("button", name="What looks odd", exact=True).click()
         expect(page.locator("#findings")).to_contain_text("24,778")
         page.locator(".range-button").first.click()
-        page.get_by_role("button", name="Review record", exact=True).click()
-        page.get_by_label("Reason", exact=True).fill(
+        page.get_by_role("button", name="Your notes", exact=True).click()
+        page.get_by_label("Why", exact=True).fill(
             "Original clock precision limits downstream timing interpretation."
         )
-        page.get_by_role("button", name="Save review", exact=True).click()
-        expect(page.locator("#review-history")).to_contain_text("revision 1")
+        page.get_by_role("button", name="Save", exact=True).click()
+        expect(page.locator("#review-history")).to_contain_text("version 1")
         page.screenshot(path=str(OUT / "review.png"), full_page=True)
         with page.expect_download() as download:
-            page.get_by_role("link", name="Export study", exact=True).click()
+            page.get_by_role("link", name="Download", exact=True).click()
         download.value.save_as(str(OUT / "study.json"))
         subprocess.run(
             [
@@ -97,16 +97,16 @@ try:
             check=True,
             timeout=60,
         )
-        page.get_by_role("button", name="Source & interpretation", exact=True).click()
+        page.get_by_role("button", name="About the recording", exact=True).click()
         expect(
-            page.get_by_role("dialog", name="Source & interpretation", exact=True)
+            page.get_by_role("dialog", name="About the recording", exact=True)
         ).to_be_visible()
         page.get_by_role("dialog").get_by_role(
             "button", name="Close", exact=True
         ).click()
         page.set_viewport_size({"width": 390, "height": 844})
-        page.get_by_role("button", name="Raw sample", exact=True).click()
-        page.get_by_role("button", name="Full drive", exact=True).click()
+        page.get_by_role("button", name="This one reading", exact=True).click()
+        page.get_by_role("button", name="Whole drive", exact=True).click()
         page.evaluate("window.scrollTo(0,0)")
         page.wait_for_timeout(300)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
@@ -134,7 +134,14 @@ try:
         )
         assert mobile_samples and all(r["stacked"] and r["valuesFit"] for r in mobile_samples), mobile_samples
         page.screenshot(path=str(OUT / "mobile.png"), full_page=True)
-        page.get_by_role("link", name="Legacy Kalman / RTS study", exact=True).click()
+        page.set_viewport_size({"width": 1440, "height": 1000})
+        page.get_by_role("link", name="Go for a drive", exact=True).click()
+        page.get_by_role("button", name="Cut the wheel cable", exact=True).click()
+        page.get_by_role("button", name="Take the middle one", exact=True).first.click()
+        expect(page.locator("#lamp.on")).to_be_visible()
+        page.screenshot(path=str(OUT / "drive.png"), full_page=True)
+        page.goto(base)
+        page.get_by_role("link", name="The first version", exact=True).click()
         expect(page.locator("#chart")).to_be_visible()
         assert not errors, errors
         (OUT / "result.json").write_text(
